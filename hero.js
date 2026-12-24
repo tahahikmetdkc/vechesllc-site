@@ -1,6 +1,6 @@
 (()=>{
   const cv=document.getElementById('robot'),links=[...document.querySelectorAll('.crates a')],bay=document.getElementById('top');
-  const go=it=>{const t=document.querySelector(it.href);if(!t)return;t.scrollIntoView();history.replaceState(null,'',it.href);t.setAttribute('tabindex','-1');t.focus({preventScroll:true})};
+  const go=it=>{const t=document.querySelector(it.href);if(!t)return;if(t.tagName==='DETAILS')t.open=true;t.scrollIntoView();history.replaceState(null,'',it.href);t.setAttribute('tabindex','-1');t.focus({preventScroll:true})};
   const items=links.map(el=>({el,href:el.getAttribute('href'),label:el.dataset.crate.replace('|','\n')}));
   let bot=null;
   links.forEach((el,i)=>el.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;if(bot){e.preventDefault();bot.pick(i)}}));

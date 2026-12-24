@@ -6,6 +6,10 @@ const money=v=>v>=1e6?`$${(v/1e6).toFixed(v<1e7?2:1)}M`:`$${Math.round(v/1e3)}K`
 const pick=(need,notes)=>{ $('f-need').value=need; if(notes)$('f-notes').value=notes; };
 for(const a of document.querySelectorAll('[data-need]:not(#sendplan)'))a.addEventListener('click',()=>pick(a.dataset.need));
 
+/* links into the services menu open the right row */
+const openRow=h=>{const d=h&&h.length>1&&document.getElementById(h.slice(1));if(d&&d.tagName==='DETAILS')d.open=true};
+addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)openRow(a.getAttribute('href'))},true);addEventListener('hashchange',()=>openRow(location.hash));openRow(location.hash);
+
 /* ---------- explorer ---------- */
 const STATES=['Massachusetts','Rhode Island','New Hampshire','Vermont','Maine'], AB=['MA','RI','NH','VT','ME'];
 const F=[['pot','People nearby'],['amen','Shops, services'],['open','Open land'],['hwy','Highway access'],['sub','Near a substation'],['val','Lower land price'],['flow','Commuter traffic'],['chg','Far from chargers']];
@@ -135,6 +139,7 @@ $('side').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
   if(b.dataset.i)return choose(+b.dataset.i,true);
   if(a==='cap'){filt.max=Math.ceil(b.dataset.v/1e4)*1e4;$('heard').textContent=`Price limit raised to ${money(filt.max)} an acre.`;refresh()}
   if(a==='full'){pick(FULL,`I’d like full access to the Buzi map.${want?`\nPlace I’m interested in: ${want}`:''}\n${prio()}`);go()}
+  if(a==='far'){window.vechesRegions.show(b.dataset.v);$('coverage').scrollIntoView({behavior:still?'auto':'smooth'})}
   if(a==='back'){sel=-1;want='';refresh();frame()}
   if(a==='save'){saved=saved.includes(sel)?saved.filter(x=>x!==sel):[...saved,sel].slice(-5);detail()}
   if(a==='order'){pick('Buzi site intelligence',`Site report request\n${line(sel)}\n${prio()}`);go()}
@@ -153,7 +158,8 @@ function read(raw){
     const st=stateOf(c);if(nf.st>=0&&st!==nf.st)continue;if(!T||n.length>T[2].length||n.length===T[2].length&&c[3]>T[3])T=c}
   if(T){nf.near=[T[0]*KX,-T[1]];heard.push(`within 30 km of ${T[2]}`)}
   if(nf.st>=0)heard.push(STATES[nf.st]);if(nf.max)heard.push(`up to ${money(nf.max)} an acre`);
-  if(/connecticut/.test(t)||/\bCT\b/.test(raw)){$('heard').textContent='Connecticut isn’t on the map yet. Try a town near Worcester.';return}
+  const far=!T&&nf.st<0&&(/\bCT\b/.test(raw)?'Connecticut':window.vechesRegions?.names.filter(n=>new RegExp(`\\b${n.toLowerCase()}\\b`).test(t)).sort((a,b)=>b.length-a.length)[0]);
+  if(far){$('heard').textContent=`We build ${far} on request.`;sel=-1;$('side').innerHTML=`<button class="back" data-act="back">← Free Worcester map</button><h2>${esc(far)} is built when you ask</h2><p>Tell us the area and what you want to build there. We’ll reply with a scope, a price and a date.</p><div class="row"><button class="btn" data-act="far" data-v="${esc(far)}">See it on the coverage map</button></div>`;return}
   if(!heard.length){$('heard').textContent='I didn’t catch a use, a place or a priority there. Try “warehouse near a highway”.';return}
   const out=T&&Math.hypot(nf.near[0]-D.free[0],nf.near[1]-D.free[1])*KM>D.free[2]?`${T[2]}, ${AB[stateOf(T)]||''}`.replace(/, $/,''):nf.st>0&&!T?STATES[nf.st]:'';
   want='';if(w)W=w;filt=out?{st:-1,max:nf.max,near:null}:nf;sel=-1;W.forEach((v,i)=>$('w'+i).value=v);$('heard').textContent=`Looking for: ${heard.join(', ')}.`;refresh();

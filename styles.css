@@ -120,3 +120,19 @@ section:focus{outline:none}
 .small{white-space:nowrap}
 @media(max-width:900px){.bay #robot{height:min(84vw,480px)}#rings text{font-size:30px}}
 @media(max-width:420px){header{gap:12px}.small{font-size:15px;padding:0 11px}header .brand{font-size:15px;letter-spacing:.06em}}
+
+/* services menu and coverage map */
+.rows{margin-top:44px}.row{border-top:2px solid var(--ink)}.rows .row:last-child{border-bottom:2px solid var(--ink)}
+.row>summary{display:grid;grid-template-columns:1.1fr .9fr 28px;gap:6px 6vw;align-items:center;padding:22px 0;list-style:none}.row>summary::-webkit-details-marker{display:none}
+.row>summary::before{content:none}.row>summary::after{content:"+";font:500 34px/1 Archivo,sans-serif;color:var(--deep);text-align:right}.row[open]>summary::after{content:"−"}
+.row>summary h3{font-size:clamp(23px,2.5vw,34px);letter-spacing:-.025em;line-height:1.1}.row>summary span{font-weight:500;color:var(--mute)}.row>summary:hover h3{color:var(--deep)}
+.body{padding:10px 0 44px}.body.mint,.body.ink{padding:clamp(20px,3.4vw,48px);margin-bottom:32px}.body h2{font-size:clamp(25px,2.6vw,36px)}.sum{font-size:19px;margin-bottom:30px}
+.mods.two4{grid-template-columns:repeat(4,1fr);margin-top:0}.body .proof{margin-top:40px}#inside{margin-top:52px;border-bottom:2px solid var(--ink)}#inside .mods{margin-top:12px}
+.world{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:32px;align-items:end;margin-top:36px}#world svg{width:100%;height:auto;display:block}
+#world .land{fill:#9fe3d2}#world .g path{fill:var(--ink);stroke:var(--mint);stroke-width:.8;cursor:pointer}#world .g path:hover{fill:var(--deep)}#world .g .live{fill:var(--orange)}#world .g .on{fill:#fff;stroke:var(--ink);stroke-width:2}
+.ask2 label{font-size:15px}.ask2 h3{font-size:30px;letter-spacing:-.03em;margin-top:22px}.ask2 p{margin:8px 0 18px;min-height:6.2em}
+.legend{display:flex;gap:26px;margin-top:20px;font-weight:600;font-size:15px}.legend i{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;background:var(--ink)}.legend .live{background:var(--orange)}
+@media(max-width:1060px){.mods.two4{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){.world{grid-template-columns:1fr}.ask2 p{min-height:0}.row>summary{grid-template-columns:1fr 28px;padding:18px 0}.row>summary span{grid-row:2;font-size:15px}.row>summary::after{grid-row:1;grid-column:2}}
+@media(max-width:520px){.mods.two4{grid-template-columns:1fr}}
+details.row{padding:0}#buzi .plans{margin-top:44px}
