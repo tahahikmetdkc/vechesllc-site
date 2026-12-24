@@ -1,0 +1,11 @@
+spec:
+  name: vechesllc-site
+  region: nyc
+  static_sites:
+    - name: site
+      environment_slug: html
+      git:
+        branch: main
+        repo_clone_url: https://github.com/tahahikmetdkc/vechesllc-site.git
+      source_dir: /
+      index_document: index.html
