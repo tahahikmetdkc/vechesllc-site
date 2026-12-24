@@ -11,10 +11,10 @@ const seen=new WeakSet(),paint=r=>r.querySelectorAll('canvas[data-v]').forEach(c
 
 /* tabs */
 for(const l of document.querySelectorAll('[role=tablist]')){const T=[...l.children],show=(i,f)=>{T.forEach((t,k)=>{const o=k===i;t.setAttribute('aria-selected',o);t.tabIndex=o?0:-1;$(t.getAttribute('aria-controls')).hidden=!o});if(f){T[i].focus({preventScroll:true});}
-    const b=T[i];if(l.scrollWidth>l.clientWidth)l.scrollTo({left:b.offsetLeft-l.offsetLeft-(l.clientWidth-b.offsetWidth)/2,behavior:still?'auto':'smooth'});paint($(b.getAttribute('aria-controls')))};
-  T.forEach((t,i)=>t.addEventListener('click',()=>show(i)));
+    const b=T[i];if(l.scrollWidth>l.clientWidth)l.scrollTo({left:b.offsetLeft-l.offsetLeft-(l.clientWidth-b.offsetWidth)/2,behavior:still?'auto':'smooth'});const p=$(b.getAttribute('aria-controls'));paint(p);if(p.dataset.pick&&$('f-need'))$('f-need').value=p.dataset.pick};
+  T.forEach((t,i)=>t.addEventListener('click',()=>{show(i);if(l.classList.contains('areas')&&innerWidth<821)$(t.getAttribute('aria-controls')).scrollIntoView({block:'center',behavior:still?'auto':'smooth'})}));
   l.addEventListener('keydown',e=>{const i=T.indexOf(document.activeElement),n={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:T.length-1}[e.key];if(n===undefined)return;e.preventDefault();show((n+T.length)%T.length,true)});
-  const byHash=()=>{const i=T.findIndex(t=>t.getAttribute('aria-controls')===location.hash.slice(1));if(i>=0){show(i);l.scrollIntoView({block:'center'})}return i>=0};
+  const byHash=()=>{const i=T.findIndex(t=>t.getAttribute('aria-controls')===location.hash.slice(1));if(i>=0){show(i);requestAnimationFrame(()=>l.previousElementSibling.scrollIntoView({block:'start',behavior:'instant'}))}return i>=0};
   l.hidden=false;if(!byHash())show(0);addEventListener('hashchange',byHash)}
 paint(document);
 
@@ -24,6 +24,9 @@ if(!still&&'IntersectionObserver' in window){const io=new IntersectionObserver(e
 /* card gallery arrows */
 for(const r of document.querySelectorAll('.rail')){const [a,b]=r.parentElement.querySelectorAll('.arrows button'),step=()=>r.firstElementChild.offsetWidth+20,set=()=>{a.disabled=r.scrollLeft<8;b.disabled=r.scrollLeft>r.scrollWidth-r.clientWidth-8};
   a.addEventListener('click',()=>r.scrollBy({left:-step(),behavior:still?'auto':'smooth'}));b.addEventListener('click',()=>r.scrollBy({left:step(),behavior:still?'auto':'smooth'}));r.addEventListener('scroll',set,{passive:true});addEventListener('resize',set);set()}
+
+/* leaders or engineers: one choice, kept on every page */
+{const B=document.querySelectorAll('[data-who]'),set=w=>{document.documentElement.dataset.who=w;B.forEach(b=>b.setAttribute('aria-pressed',b.dataset.who===w));try{localStorage.setItem('who',w)}catch{}};let w='lead';try{w=localStorage.getItem('who')||w}catch{}B.forEach(b=>b.addEventListener('click',()=>set(b.dataset.who)));set(w==='eng'?'eng':'lead')}
 
 /* contact */
 for(const a of document.querySelectorAll('[data-need]:not(#sendplan)'))a.addEventListener('click',()=>{$('f-need').value=a.dataset.need});
