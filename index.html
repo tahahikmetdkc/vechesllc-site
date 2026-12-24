@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veches: robotics, automation and site intelligence</title>
+<meta name="description" content="Veches LLC helps manufacturers with robotics, control code, autonomous operation and lower capital and running costs, supports data center builds, and runs Buzi, site intelligence for New England.">
+<meta property="og:title" content="Veches: robotics, automation and site intelligence">
+<meta property="og:description" content="Run an example factory line and see what a robot, better code or fewer breakdowns would change.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath fill='%23071a20' d='M17 0l17 8.5L29.600 34H4.400L0 8.500z'/%3E%3Cpath fill='none' stroke='%2317d9b1' stroke-width='3.500' d='M11 12l6 12 6-12'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#071a20">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Veches">
+<link rel="canonical" href="https://vechesllc.com/">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="brand" href="#top" aria-label="Veches home"><i>V</i>VECHES</a>
+  <nav aria-label="Main"><a href="#services">Automation</a><a href="#datacenters">Data centers</a><a href="#map-tool">Buzi</a><a href="#watch">Membership</a><a href="#security">Security</a><a href="#app">Get the app</a></nav>
+  <a class="btn small" href="#contact">Book 20 minutes</a>
+</header>
+<main id="main">
+
+<section class="plant" id="top">
+  <div class="pcopy"><h1>Find the money your factory leaves on the line</h1>
+    <p>Veches helps manufacturers with robotics, control code and autonomous operation, to get more from the equipment they own and spend less on what they add.</p>
+    <div class="acts"><a class="btn" href="#contact" data-need="Robotics and automation">Review my line</a><a class="line" href="#services">What we do</a></div></div>
+  <div class="floor"><p class="try"><b>Try it.</b> Boxes pile up at the slowest station. Fix it, and see where the problem moves.</p>
+    <canvas id="line" role="img" aria-label="Animated example factory line with five stations"></canvas>
+    <div id="stations"></div></div>
+  <div class="ctl"><div id="ups"></div>
+    <div class="nums2" id="kpi"></div>
+    <div class="advise"><p id="advice" role="status"></p><button class="btn dark" id="doit">Do it</button><button class="reset" id="reset">Start over</button></div>
+    <details><summary>Change the numbers</summary><div class="two"><label>Value of each extra part, after materials ($)<input id="n-m" type="number" min="0.1" step="0.5" value="4"></label><label>Installed cost of one robot cell ($)<input id="n-r" type="number" min="1000" step="10000" value="300000"></label></div></details>
+    <small>An example factory with made-up numbers. It assumes two shifts, 250 days a year and that every extra part sells. A real review uses your own data.</small></div>
+</section>
+
+<section class="paper" id="services">
+  <div class="top2"><h2>Make the line faster, then make it run itself</h2><p>Start where the payback is shortest. Often that is the code and the stoppages, before anyone buys a machine.</p></div>
+  <div class="svc">
+    <article class="wide"><h3>Robotics solutions</h3><p>Find the station where a robot changes the output of the whole line, not only its own. We cover the cell concept, integration plan, safety requirements to verify and the business case.</p><a class="line" href="#contact" data-need="Robotics and automation">Ask about robotics</a></article>
+    <article><h3>Code improvements</h3><p>Shorter cycles, cleaner restarts and fewer nuisance stops from the controllers and software you already run.</p></article>
+    <article><h3>Autonomous factory</h3><p>A staged path from operator-run, to supervised, to lights-out shifts, with a manual fallback at every stage.</p></article>
+    <article><h3>Lower capex and opex</h3><p>Delay equipment you don’t need yet, and cut the scrap, downtime and energy you pay for every day.</p></article>
+    <article><h3>Smart process tools for DeltaV</h3><p>Help adopting the DeltaV control system, with tools for batch review, alarm load and operator decisions.</p></article>
+  </div>
+  <div class="proof"><h3>How we measure it</h3><ol><li><b>Baseline</b>Agree what the line makes, costs and loses today.</li><li><b>Target</b>Set a goal with you, such as 5% better every year.</li><li><b>Change</b>Test one improvement at a time.</li><li><b>Check</b>Compare with the baseline, using your own records.</li></ol></div>
+  <p class="for"><b>Built for</b> life sciences, consumer products, robotics and logistics, food service, cloud infrastructure and university labs.</p>
+</section>
+
+<section class="mint" id="datacenters">
+  <div class="top2"><h2>Planning a data center? Start with the right ground.</h2><div><p>We assist data center builders from the first site list through the build: power and land screening, noise screening for neighbors, automation planning and progress evidence. Licensed engineering and construction stay with your design and build team.</p>
+  <div class="acts"><a class="btn dark" href="#map-tool" id="dcgo">Show me data center sites</a><a class="line" href="#contact" data-need="Data center build">Ask about a build</a></div></div></div>
+</section>
+
+<section class="hero" id="map-tool">
+  <div class="ask">
+    <h2>Where should you build?</h2>
+    <p>Say what you want in plain words. Buzi scores 199,914 places in five New England states while you watch.</p>
+    <form id="askf"><label class="vh" for="q">What do you want to build, and where?</label>
+      <input id="q" type="text" autocomplete="off" placeholder="Apartments near Worcester under $1M an acre"><button class="btn">Find</button></form>
+    <div class="chips" id="chips"></div>
+    <p id="heard" role="status"></p>
+    <details id="tune" open><summary>What matters to you</summary><div id="sl"></div>
+      <label class="ck"><input type="checkbox" id="dry" checked> Skip areas that need a flood check</label></details>
+  </div>
+  <div class="map" id="map">
+    <canvas id="gl" aria-hidden="true"></canvas><canvas id="ov" tabindex="0" role="img" aria-label="Map of five New England states colored by your score. Use the ranked list to choose a place with the keyboard."></canvas>
+    <div id="load"><img src="assets/new-england-map.webp" alt=""><p>Loading the map <span id="pc"></span></p></div>
+    <div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr">All</button></div>
+    <p class="key"><i></i><span>Lower</span><span>Higher score</span></p>
+  </div>
+  <aside id="side" aria-live="polite"></aside>
+</section>
+
+<section class="paper" id="buzi">
+  <div class="top2">
+    <h2>From a map to a decision on one parcel</h2>
+    <div><p>Buzi is our site intelligence product. The map above is a simplified version you can steer. The full one adds retail, industrial, land value and rental modules, data center noise, and a feasibility report for each place.</p>
+    <a class="btn" id="demo" href="#contact" data-need="Buzi site intelligence">Ask for a full Buzi demo</a></div>
+  </div>
+  <dl class="nums">
+    <div><dt>199,914</dt><dd>map cells scored, about 0.7 km² each</dd></div>
+    <div><dt>9.3 million</dt><dd>buildings counted</dd></div>
+    <div><dt>3,422</dt><dd>mapped substations</dd></div>
+    <div><dt>5 states</dt><dd>MA, RI, NH, VT and ME</dd></div>
+  </dl>
+
+  <div class="mods">
+    <article><h3>Development</h3><p>Multifamily, retail and industrial scores with open land, constraints and an editable pro forma.</p></article>
+    <article><h3>Data centers</h3><p>Distance to substations and transmission, open sites, land cost, and predicted noise over real terrain using ISO 9613-2.</p></article>
+    <article><h3>EV and commuters</h3><p>2024 traffic volumes on major roads, the gap to existing chargers, and a payback model.</p></article>
+    <article><h3>Land value</h3><p>Places where demand ranks high and modeled land value is still low.</p></article>
+    <article><h3>Short-term rentals</h3><p>Occupancy, nightly rate and yearly revenue for Cambridge and Rhode Island.</p></article>
+  </div>
+
+  <div class="truth">
+    <div><h3>Measured</h3><p>Buildings, land use, water, substations and businesses from Overture Maps. Traffic volumes from the Federal Highway Administration’s 2024 data.</p></div>
+    <div><h3>Modeled</h3><p>Commute demand, land value per acre, data center noise and every score. Buzi labels these, so you know what to verify before you spend.</p></div>
+  </div>
+
+  <h3 class="ph">Work with Buzi</h3>
+  <div class="plans">
+    <div><b>Site report</b><strong>Contact us for pricing</strong><p>One parcel: scores, constraints, land and rent comparisons, pro forma and a written verdict.</p><a class="line" href="#contact" data-need="Buzi site intelligence">Order a report</a></div>
+    <div><b>Town or corridor scan</b><strong>Contact us for pricing</strong><p>The top 20 parcels for your use, ranked, with a one-page profile of each.</p><a class="line" href="#contact" data-need="Buzi site intelligence">Request a scan</a></div>
+    <div><b>Watchlist</b><strong>Contact us for pricing</strong><p>Alerts when a high-scoring parcel sells, is rezoned or gains a competitor nearby.</p><a class="line" href="#contact" data-need="Buzi site intelligence">Start a watchlist</a></div>
+  </div>
+</section>
+
+<section class="watch" id="watch">
+  <div class="wl"><h2>See what’s changing around your town</h2>
+    <p>Homes, shops, power lines and construction sites appear on the open map every month. Few people would ever notice. Members get a plain-language update for the places they care about.</p>
+    <form id="tf"><label for="town">Your town</label><div><input id="town" list="tl" autocomplete="off" value="Worcester, MA"><button class="btn">Check</button></div><datalist id="tl"></datalist></form>
+    <div class="deal"><strong>$0.99</strong><span>a month<br>Cancel anytime</span></div>
+    <ul><li>Watch three places: home, a rental, a town you may move to</li><li>One update a month, only about those places</li><li>What data center, housing and charger scores say about each one</li><li>Member requests decide which state we add next</li></ul>
+    <a class="btn" href="#contact" id="joinw" data-need="Buzi Watch membership">Get on the opening list</a>
+    <small>Memberships aren’t open yet. Joining the list is free, and we’ll ask before any payment.</small></div>
+  <div class="news" id="news" aria-live="polite"></div>
+</section>
+
+<section class="ink" id="security">
+  <div class="top2"><h2>Know your risks. Put the next 90 days in order.</h2>
+    <p>Answer eight questions and watch your plan reorder itself. Your answers stay in this page. The ones below are an example, so change them to yours.</p></div>
+  <div class="check">
+    <div id="qs"></div>
+    <div class="res"><svg id="radar" viewBox="0 20 460 350" role="img" aria-label="Radar chart of your gaps"></svg>
+      <h3 id="verdict"></h3><ol id="plan"></ol>
+      <a class="btn" href="#contact" id="sendplan" data-need="Security and Risk Assessment">Talk through this plan</a>
+      <small>This is a quick self-check, not an assessment. An assessment tests the evidence behind each answer.</small></div>
+  </div>
+  <div class="offers">
+    <article><h3>Security and Risk Assessment</h3><strong>$3,500</strong><em>Fixed fee, 50% deposit</em>
+      <p>A bounded review of identity and access, endpoint coverage, backup evidence, email configuration, authorized exposed services and incident readiness.</p>
+      <ul><li>Executive summary and evidence register</li><li>Prioritized findings with clear owners</li><li>30/60/90-day improvement plan</li><li>Executive risk readout in plain language</li></ul>
+      <a class="line" href="#contact" data-need="Security and Risk Assessment">Discuss the assessment</a></article>
+    <article><h3>VMware Options Assessment</h3><strong>$2,500</strong><em>Fixed fee, 50% deposit</em>
+      <p>Inventory, dependencies, renewal terms, recovery requirements and migration constraints.</p>
+      <ul><li>Renew, optimize and migrate compared side by side</li><li>Every assumption written down</li><li>Executive risk readout included</li></ul>
+      <a class="line" href="#contact" data-need="VMware Options Assessment">Compare my VMware options</a></article>
+  </div>
+  <div class="sect">
+    <div><h3>Financial institutions</h3><p>Review current controls, identify evidence gaps and clarify responsibility. Regulatory mappings are advisory and never presented as certification.</p><a class="line" href="#contact" data-need="Security and Risk Assessment">Plan a bounded review</a></div>
+    <div><h3>Education</h3><p>Review access, backups, email and incident readiness without requesting student records where configuration evidence is enough.</p><a class="line" href="#contact" data-need="Security and Risk Assessment">Plan a school review</a></div>
+    <div><h3>Clear limits</h3><p>No exploitation, phishing, password attacks, production changes or active testing without explicit written authorization. An assessment is not a compliance certification.</p></div>
+  </div>
+  <div class="next"><h3>When the plan is ready, we can help carry it out</h3>
+    <ul><li><b>VMware-to-Proxmox migration</b>Move off VMware once the numbers support it.</li><li><b>Managed security</b>Ongoing help with the priorities in your plan.</li><li><b>Compliance support</b>Keep evidence organized between reviews.</li></ul>
+    <p>Each is scoped and quoted separately. <a href="#contact" data-need="Follow-on security work">Ask for a quote</a></p></div>
+</section>
+
+<section class="mint" id="ai">
+  <div class="top2"><h2>AI that shows its work</h2><p>We build AI systems the same way we run an assessment: check the output, record the evidence and say plainly what is not proven yet.</p></div>
+  <div class="ai">
+    <article>
+      <h3>GridRelay</h3>
+      <p>An open-source engineering agent built on Google’s Apache-2.0 sample for Physical-Engineering’s Last Exam. It works a task once, then reviews its own result.</p>
+      <ol id="relay"><li><b>Route</b>Pick checks that suit the task</li><li><b>Work</b>Produce the first version</li><li><b>Check</b>Run scripts, read models and spreadsheets</li><li><b>Review</b>Improve it in a fresh session</li></ol>
+      <div class="acts"><button class="btn dark" id="ok">Let the review finish</button><button class="btn dark" id="cut">Interrupt the review</button></div>
+      <p id="kept" role="status">Try both and see which version it keeps.</p>
+      <p class="n">In development. No benchmark score is claimed yet.</p>
+      <a class="line" href="https://github.com/tahahikmetdkc/gridrelay">Read the code on GitHub</a>
+    </article>
+    <article>
+      <h3>The engine behind Buzi</h3>
+      <p>Built entirely on open-source tools and open data, so there is no proprietary mapping platform to license.</p>
+      <ul><li>Overture Maps and FHWA traffic data</li><li>H3 cells, so every measure lines up</li><li>PyArrow, GeoPandas and Shapely for processing</li><li>deck.gl for the map in your browser</li></ul>
+      <a class="line" href="#contact" data-need="AI project">Ask about an AI project</a>
+    </article>
+  </div>
+  <div class="aisec"><h3>Using AI at work already?</h3><p>Practical AI security covers which tools your staff use, what data goes into them and what limits you need. It is scoped to your organization before any work starts.</p><a class="btn dark" href="#contact" data-need="AI security">Ask about AI security</a></div>
+</section>
+
+<section class="paper" id="approach">
+  <h2>A useful engagement ends with a decision</h2>
+  <ol class="steps">
+    <li><h3>Agree the scope</h3><p>A 20-minute conversation, then written scope, exclusions and a price.</p><b>Clear scope</b></li>
+    <li><h3>Gather the evidence</h3><p>We separate what is known from what is assumed or missing.</p><b>Fewer guesses</b></li>
+    <li><h3>Rank what matters</h3><p>Fixes, sites or findings in priority order, explained in business terms.</p><b>Shared context</b></li>
+    <li><h3>Choose the next step</h3><p>A line improvement to test, a 90-day security plan, or a written verdict on a site.</p><b>Actionable priorities</b></li>
+  </ol>
+</section>
+
+<section class="mint" id="app">
+  <div class="top2"><h2>Put Veches on your phone</h2><p>The factory line and the site map open from your home screen like any other app. It’s free, and there’s no account to make.</p></div>
+  <div class="getapp">
+    <div><h3>iPhone and iPad</h3><ol><li>Open vechesllc.com in Safari.</li><li>Tap Share.</li><li>Tap Add to Home Screen, then Add.</li></ol></div>
+    <div><h3>Android</h3><ol><li>Open vechesllc.com in Chrome.</li><li>Open the menu (three dots).</li><li>Tap Add to Home screen, then Install.</li></ol></div>
+    <div><h3>Computer</h3><p>In Chrome or Edge, use the install icon in the address bar.</p><button class="btn dark" id="install" hidden>Install Veches</button><p id="appmsg" role="status"></p></div>
+  </div>
+</section>
+
+<section class="ink contact" id="contact">
+  <div><h2>Tell us the decision you need to make</h2>
+    <p>We’ll talk through your priorities, timing and whether a fixed-scope engagement is the right next step.</p>
+    <a class="mail" href="mailto:hello@vechesllc.com">hello@vechesllc.com</a></div>
+  <form id="lead">
+    <div class="two"><label>Name<input id="f-name" name="name" autocomplete="name" required></label>
+    <label>Organization<input id="f-org" name="organization" autocomplete="organization" required></label></div>
+    <label>Work email<input id="f-email" type="email" name="email" autocomplete="email" required></label>
+    <label>What can we help with?<select id="f-need" name="need"><option>Robotics and automation</option><option>Data center build</option><option>Buzi site intelligence</option><option>Buzi Watch membership</option><option>Security and Risk Assessment</option><option>VMware Options Assessment</option><option>Follow-on security work</option><option>AI project</option><option>AI security</option><option>Not sure yet</option></select></label>
+    <label>Notes<textarea id="f-notes" name="notes" rows="5" placeholder="Places you saved or your security plan appear here"></textarea></label>
+    <button class="btn">Request a conversation</button>
+    <p id="note" role="status">This opens your email app. Please don’t include passwords or sensitive system details.</p>
+  </form>
+</section>
+</main>
+<footer><a class="brand" href="#top"><i>V</i>VECHES</a><p><a href="#app">Get the app</a></p><p>Map data: Overture Maps Foundation, OpenStreetMap contributors, FHWA HPMS 2024. Rental data: Inside Airbnb, CC BY 4.0.</p><p>DeltaV is a trademark of Emerson. Veches is independent and is not affiliated with or endorsed by Emerson.</p><p>© 2026 Veches LLC</p></footer>
+<script src="script.js"></script>
+<script src="factory.js"></script>
+<script src="watch.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
