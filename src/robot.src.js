@@ -10,13 +10,13 @@ export function start(cv,items,go){
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const sc=new Scene(),cam=new PerspectiveCamera(27,1,.1,80);
   const M=(c,r=.55,m=0)=>new MeshStandardMaterial({color:c,roughness:r,metalness:m});
-  const orange=M('#ff5a26',.42),ink=M('#0b252d',.5,.1),steel=M('#dfe7e4',.35,.35),rubber=M('#12343d',.9);
-  sc.add(new HemisphereLight('#ffffff','#bdeee2',2.0));
-  const sun=new DirectionalLight('#fff4e2',3.1);sun.position.set(-4.5,9,6);sun.castShadow=true;
+  const orange=M('#e4e5e9',.34),ink=M('#2a2a2e',.45,.15),steel=M('#c9cace',.3,.5),rubber=M('#1d1d1f',.85);
+  sc.add(new HemisphereLight('#ffffff','#d5d6dc',1.9));
+  const sun=new DirectionalLight('#ffffff',2.5);sun.position.set(-4.5,9,6);sun.castShadow=true;
   Object.assign(sun.shadow.camera,{left:-6,right:9,top:7,bottom:-6,near:1,far:26});sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=5;sun.shadow.normalBias=.03;sc.add(sun);
   const add=(p,g,m,x=0,y=0,z=0)=>{const o=new Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
   const cyl=(p,r1,r2,h,m,x,y,z,side)=>{const o=add(p,new CylinderGeometry(r1,r2,h,48),m,x,y,z);if(side)o.rotation.x=Math.PI/2;return o};
-  const fl=new Mesh(new PlaneGeometry(80,80),new ShadowMaterial({color:'#04493f',opacity:.34}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;sc.add(fl);
+  const fl=new Mesh(new PlaneGeometry(80,80),new ShadowMaterial({color:'#000000',opacity:.13}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;sc.add(fl);
 
   // robot
   cyl(sc,1.02,1.12,.16,ink,0,.08,0);cyl(sc,.78,.9,.42,ink,0,.36,0);
@@ -46,7 +46,7 @@ export function start(cv,items,go){
     turret.rotation.y=pose.a;lower.rotation.z=s;fore.rotation.z=e;wrist.rotation.z=-(s+e)};
 
   // belt
-  const bt=document.createElement('canvas');bt.width=64;bt.height=64;{const g=bt.getContext('2d');g.fillStyle='#12343d';g.fillRect(0,0,64,64);g.fillStyle='#1d4852';g.fillRect(0,0,5,64)}
+  const bt=document.createElement('canvas');bt.width=64;bt.height=64;{const g=bt.getContext('2d');g.fillStyle='#3a3a3e';g.fillRect(0,0,64,64);g.fillStyle='#4a4a4f';g.fillRect(0,0,5,64)}
   const btx=new CanvasTexture(bt);btx.wrapS=btx.wrapT=RepeatWrapping;btx.repeat.set(26,1);btx.colorSpace=SRGBColorSpace;
   const BZ=-1.15,BX=2.05,BY=.62;
   const belt=add(sc,new BoxGeometry(18,.14,1.35),new MeshStandardMaterial({map:btx,roughness:.9}),BX+8.3,BY-.07,BZ);belt.castShadow=true;
@@ -60,7 +60,7 @@ export function start(cv,items,go){
     const mw=Math.max(...ls.map(l=>g.measureText(l).width));s=Math.min(132,s*430/mw);g.font=`800 ${s}px Archivo,sans-serif`;
     ls.forEach((l,i)=>g.fillText(l,c.width/2,c.height/2+(i-(ls.length-1)/2)*s*.98));
     const x=new CanvasTexture(c);x.colorSpace=SRGBColorSpace;x.anisotropy=8;return new MeshStandardMaterial({map:x,roughness:.8})};
-  const tones=[['#fffdf6','#071a20'],['#0b252d','#ffffff'],['#fffdf6','#071a20'],['#0b252d','#ffffff'],['#fffdf6','#071a20']];
+  const tones=Array(5).fill(['#0c9c83','#0c9c83']);
   const crates=items.map((it,i)=>{const [bg,fg]=tones[i%5],a=[-3.44,-2.5,-1.86,-1.12,-.36][i],r=[3.4,3.0,2.75,3.0,3.25][i];
     const side=M(bg,.8),g=new Group(),b=new Mesh(new BoxGeometry(BW,BH,BW),[side,side,face(it.label,bg,fg,1,1),side,face(it.label,bg,fg,BW,BH),side]);
     b.castShadow=b.receiveShadow=true;b.position.y=BH/2;g.add(b);
@@ -117,5 +117,6 @@ export function start(cv,items,go){
   addEventListener('resize',()=>{dirty=true});
   cv.addEventListener('webglcontextlost',e=>{e.preventDefault();cv.hidden=true});
   requestAnimationFrame(frame);
+  if(!calm)setInterval(()=>{if(seen&&!job&&!aim&&hover<0&&intro>=1&&!document.hidden){const f=crates.map((c,i)=>i).filter(i=>crates[i].state==='floor');if(f.length)pick(f[Math.random()*f.length|0])}},1500);
   return{pick};
 }

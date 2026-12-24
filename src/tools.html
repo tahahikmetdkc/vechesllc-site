@@ -1,0 +1,51 @@
+<!--map--><section class="hero" id="map-tool">
+  <div class="ask">
+    <h1>Where should you build?</h1>
+    <p>Say it in plain words. Free within 30 km of Worcester, Massachusetts.</p>
+    <form id="askf"><label class="vh" for="q">What do you want to build, and where?</label>
+      <input id="q" type="text" autocomplete="off" placeholder="Apartments near Worcester under $1M an acre"><button class="btn">Find</button></form>
+    <div class="chips" id="chips"></div>
+    <p id="heard" role="status"></p>
+    <details id="tune"><summary>What matters to you</summary><div id="sl"></div>
+      <label class="ck"><input type="checkbox" id="dry" checked> Skip areas that need a flood check</label></details>
+  </div>
+  <div class="map" id="map">
+    <canvas id="gl" aria-hidden="true"></canvas><canvas id="ov" tabindex="0" role="img" aria-label="Map of the free area around Worcester, Massachusetts, colored by your score. Dots mark places in the full map. Use the ranked list to choose a place with the keyboard."></canvas>
+    <div id="load"><p>Loading the map <span id="pc"></span></p></div>
+    <div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr">All</button></div>
+    <p class="key"><i></i><span>Lower</span><span>Higher score</span></p>
+  </div>
+  <aside id="side" aria-live="polite"></aside>
+</section><section class="sec" id="coverage"><h2>The US and Europe.</h2><p class="sub">Five New England states are ready. We build the rest when you ask.</p><div class="world"><div id="world"><p>Loading the coverage map</p></div>
+    <div class="ask2"><label for="region">Your state or country</label><select id="region"></select>
+      <h3 id="rname" role="status"></h3><p id="rsay"></p><a class="btn" id="rgo" href="#contact" data-need="Full map access">Ask for this map</a></div></div>
+  <p class="legend"><span><i class="live"></i>Ready now</span><span><i class="ask3"></i>Built when you ask</span></p>
+</section><section class="watch" id="watch">
+  <div class="wl"><h2>What’s changing near you?</h2>
+    <p>A short monthly update on the places you care about.</p>
+    <form id="tf"><label for="town">Your town</label><div><input id="town" list="tl" autocomplete="off" value="Worcester, MA"><button class="btn">Check</button></div><datalist id="tl"></datalist></form>
+    <div class="deal"><strong>$0.99</strong><span>a month<br>Cancel anytime</span></div>
+    
+    <a class="btn" href="#contact" id="joinw" data-need="Buzi Watch membership">Get on the opening list</a>
+    <small>Memberships aren’t open yet. Joining the list is free, and we’ll ask before any payment.</small></div>
+  <div class="news" id="news" aria-live="polite"></div>
+</section><!--/-->
+<!--line--><section class="plant" id="line-tool">
+  <div class="pcopy"><h2>Find the slow station.</h2>
+    <p>Add a robot and watch what it changes.</p>
+    <div class="acts"><a class="btn" href="#contact" data-need="Robotics and automation">Review my line</a></div></div>
+  <div class="floor"><canvas id="line" role="img" aria-label="Animated example factory line with five stations"></canvas>
+    <div id="stations"></div></div>
+  <div class="ctl"><div id="ups"></div>
+    <div class="nums2" id="kpi"></div>
+    <div class="advise"><p id="advice" role="status"></p><button class="btn" id="doit">Do it</button><button class="reset" id="reset">Start over</button></div>
+    <details><summary>Change the numbers</summary><div class="two"><label>Value of each extra part, after materials ($)<input id="n-m" type="number" min="0.1" step="0.5" value="4"></label><label>Installed cost of one robot cell ($)<input id="n-r" type="number" min="1000" step="10000" value="300000"></label></div></details>
+    <small>An example factory with made-up numbers. It assumes two shifts, 250 days a year and that every extra part sells. A real review uses your own data.</small></div>
+</section><!--/-->
+<!--check--><section class="sec g" id="self-check"><h2>Check yourself in two minutes.</h2><p class="sub">An example is filled in. Change the answers to yours. They stay on this page.</p><div class="check">
+    <div id="qs"></div>
+    <div class="res"><svg id="radar" viewBox="0 20 460 350" role="img" aria-label="Radar chart of your gaps"></svg>
+      <h3 id="verdict"></h3><ol id="plan"></ol>
+      <a class="btn" href="#contact" id="sendplan" data-need="Security and Risk Assessment">Talk through this plan</a>
+      <small>This is a quick self-check, not an assessment. An assessment tests the evidence behind each answer.</small></div>
+  </div></section><!--/-->

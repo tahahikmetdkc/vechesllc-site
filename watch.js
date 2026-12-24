@@ -16,5 +16,5 @@ function show(){
 $('tf').addEventListener('submit',e=>{e.preventDefault();if(D)show()});
 $('town').addEventListener('change',()=>D&&show());
 $('joinw').addEventListener('click',()=>{$('f-notes').value=`Please add me to the Buzi Watch opening list.\nPlaces to watch: ${$('town').value}\n`});
-fetch('data/changes.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(j=>{D=j;j.towns.sort((a,b)=>a[2].localeCompare(b[2]));const f=document.createDocumentFragment();for(const t of j.towns){const o=document.createElement('option');o.value=`${t[2]}, ${t[3]}`;f.append(o)}$('tl').append(f);show()}).catch(e=>{console.error(e);$('news').innerHTML='<h3>This month’s list didn’t load</h3><p>Reload the page to try again.</p>'});
+fetch('/data/changes.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(j=>{D=j;j.towns.sort((a,b)=>a[2].localeCompare(b[2]));const f=document.createDocumentFragment();for(const t of j.towns){const o=document.createElement('option');o.value=`${t[2]}, ${t[3]}`;f.append(o)}$('tl').append(f);show()}).catch(e=>{console.error(e);$('news').innerHTML='<h3>This month’s list didn’t load</h3><p>Reload the page to try again.</p>'});
 }

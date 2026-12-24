@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free site map tool | Veches</title><meta name="description" content="Say what you want to build and see the best places. Free within 30 km of Worcester, Massachusetts."><link rel="canonical" href="https://vechesllc.com/map/">
+<meta property="og:title" content="Free site map tool | Veches"><meta property="og:description" content="Say what you want to build and see the best places. Free within 30 km of Worcester, Massachusetts."><meta property="og:type" content="website"><meta property="og:url" content="https://vechesllc.com/map/"><meta property="og:image" content="https://vechesllc.com/assets/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon-192.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-title" content="Veches">
+<link rel="stylesheet" href="/tools.css"><link rel="stylesheet" href="/site.css"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="bar"><a class="brand" href="/">Veches</a><nav aria-label="Services"><a href="/regulatory/">Regulatory</a><a href="/decisions/" aria-current=page>Decisions</a><a href="/security/">Security</a><a href="/automation/">Automation</a></nav><a class="btn" href="#contact">Get a quote</a></header>
+<main id="main"><section class="hero" id="map-tool">
+  <div class="ask">
+    <h1>Where should you build?</h1>
+    <p>Say it in plain words. Free within 30 km of Worcester, Massachusetts.</p>
+    <form id="askf"><label class="vh" for="q">What do you want to build, and where?</label>
+      <input id="q" type="text" autocomplete="off" placeholder="Apartments near Worcester under $1M an acre"><button class="btn">Find</button></form>
+    <div class="chips" id="chips"></div>
+    <p id="heard" role="status"></p>
+    <details id="tune"><summary>What matters to you</summary><div id="sl"></div>
+      <label class="ck"><input type="checkbox" id="dry" checked> Skip areas that need a flood check</label></details>
+  </div>
+  <div class="map" id="map">
+    <canvas id="gl" aria-hidden="true"></canvas><canvas id="ov" tabindex="0" role="img" aria-label="Map of the free area around Worcester, Massachusetts, colored by your score. Dots mark places in the full map. Use the ranked list to choose a place with the keyboard."></canvas>
+    <div id="load"><p>Loading the map <span id="pc"></span></p></div>
+    <div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr">All</button></div>
+    <p class="key"><i></i><span>Lower</span><span>Higher score</span></p>
+  </div>
+  <aside id="side" aria-live="polite"></aside>
+</section><section class="sec" id="coverage"><h2>The US and Europe.</h2><p class="sub">Five New England states are ready. We build the rest when you ask.</p><div class="world"><div id="world"><p>Loading the coverage map</p></div>
+    <div class="ask2"><label for="region">Your state or country</label><select id="region"></select>
+      <h3 id="rname" role="status"></h3><p id="rsay"></p><a class="btn" id="rgo" href="#contact" data-need="Full map access">Ask for this map</a></div></div>
+  <p class="legend"><span><i class="live"></i>Ready now</span><span><i class="ask3"></i>Built when you ask</span></p>
+</section><section class="watch" id="watch">
+  <div class="wl"><h2>What’s changing near you?</h2>
+    <p>A short monthly update on the places you care about.</p>
+    <form id="tf"><label for="town">Your town</label><div><input id="town" list="tl" autocomplete="off" value="Worcester, MA"><button class="btn">Check</button></div><datalist id="tl"></datalist></form>
+    <div class="deal"><strong>$0.99</strong><span>a month<br>Cancel anytime</span></div>
+    
+    <a class="btn" href="#contact" id="joinw" data-need="Buzi Watch membership">Get on the opening list</a>
+    <small>Memberships aren’t open yet. Joining the list is free, and we’ll ask before any payment.</small></div>
+  <div class="news" id="news" aria-live="polite"></div>
+</section><section class="sec talk" id="contact"><div><h2>Tell us what you need.</h2><p>A 20-minute call. Then a written scope and a price.</p><a class="more" href="mailto:info@vechesllc.com">info@vechesllc.com</a></div>
+<form id="lead"><div class="two"><label>Name<input id="f-name" name="name" autocomplete="name" required></label><label>Company<input id="f-org" name="organization" autocomplete="organization" required></label></div>
+<label>Work email<input id="f-email" type="email" name="email" autocomplete="email" required></label><label>I need help with<select id="f-need" name="need"><option value="Not sure yet">Not sure yet</option><option value="Regulatory gap review">Regulatory gap review</option><option value="Validation and qualification">Validation and qualification</option><option value="Smoke study">Smoke study</option><option value="Buzi site intelligence">Site report, scan or watchlist</option><option value="Full map access">Full map access</option><option value="Buzi Watch membership">Monthly town updates</option><option value="Data center build">Data center build</option><option value="AI project">AI project</option><option value="Security and Risk Assessment">Security and Risk Assessment</option><option value="Cybersecurity training">Cybersecurity training</option><option value="VMware Options Assessment">VMware Options Assessment</option><option value="AI security">AI security</option><option value="Follow-on security work">Ongoing security help</option><option value="Robotics and automation">Robotics and automation</option><option value="Dental solutions">Dental solutions</option></select></label>
+<label>Anything we should know<textarea id="f-notes" name="notes" rows="4"></textarea></label><button class="btn">Write the email</button><p id="note" role="status">Opens your email app with this filled in. Please leave out passwords.</p></form></section></main>
+<footer><nav aria-label="More"><a href="/map/">Site map tool</a><a href="/map/#coverage">US and Europe coverage</a><a href="/map/#watch">Town updates</a><a href="/app/">Get the app</a><a href="mailto:info@vechesllc.com">info@vechesllc.com</a></nav><p>Map data: Overture Maps Foundation, OpenStreetMap contributors, FHWA HPMS 2024. Rental data: Inside Airbnb, CC BY 4.0.</p><p>© 2026 Veches LLC</p></footer>
+<script src="/map.js"></script><script src="/coverage.js"></script><script src="/watch.js"></script><script src="/site.js"></script></body></html>

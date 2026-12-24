@@ -1,5 +1,5 @@
 // Coverage map: which places are scored now and which are built on request.
-fetch('data/coverage.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(j=>{
+fetch('/data/coverage.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(j=>{
   const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',box=$('world'),sel=$('region'),go=$('rgo');
   const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox',`0 0 ${j.w} ${j.h}`);svg.setAttribute('role','img');svg.setAttribute('aria-label','Map of the United States and Europe. Five New England states are ready now. Use the list to choose any other place.');
   const add=(p,t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e};

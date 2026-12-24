@@ -1,6 +1,6 @@
 // Network first, so visitors get updates; saved copies are used when offline.
-const C='veches-v7';
-const SHELL=['/','/styles.css','/script.js','/factory.js','/watch.js','/coverage.js','/app.js','/hero.js','/robot.js','/assets/fonts/archivo.woff2','/manifest.webmanifest','/assets/icon-192.png','/data/changes.json','/data/coverage.json'];
+const C='veches-v8';
+const SHELL=['/','/regulatory/','/decisions/','/security/','/automation/','/map/','/app/','/site.css','/tools.css','/site.js','/map.js','/check.js','/factory.js','/watch.js','/coverage.js','/robot.js','/assets/map.webp','/manifest.webmanifest','/assets/icon-192.png','/data/changes.json','/data/coverage.json'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

@@ -1,14 +1,9 @@
-// Page helpers, the in-page Buzi explorer, the security self-check and the contact form.
+// Site map explorer: free area around Worcester.
 {
 const $=i=>document.getElementById(i), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const money=v=>v>=1e6?`$${(v/1e6).toFixed(v<1e7?2:1)}M`:`$${Math.round(v/1e3)}K`;
 const pick=(need,notes)=>{ $('f-need').value=need; if(notes)$('f-notes').value=notes; };
-for(const a of document.querySelectorAll('[data-need]:not(#sendplan)'))a.addEventListener('click',()=>pick(a.dataset.need));
-
-/* links into the services menu open the right row */
-const openRow=h=>{const d=h&&h.length>1&&document.getElementById(h.slice(1));if(d&&d.tagName==='DETAILS')d.open=true};
-addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)openRow(a.getAttribute('href'))},true);addEventListener('hashchange',()=>openRow(location.hash));openRow(location.hash);
 
 /* ---------- explorer ---------- */
 const STATES=['Massachusetts','Rhode Island','New Hampshire','Vermont','Maine'], AB=['MA','RI','NH','VT','ME'];
@@ -34,7 +29,7 @@ function good(k,v){ // each measure as 0..1, higher is better
   return k==='open'?v/100:k==='hwy'?Math.exp(-v/20):k==='sub'?Math.exp(-v/20):k==='val'?1-v/110:k==='chg'?Math.min(1,v/30):v/255}
 
 async function load(){
-  const r=await fetch('data/preview.json'); if(!r.ok)throw Error(r.status);
+  const r=await fetch('/data/preview.json'); if(!r.ok)throw Error(r.status);
   const rd=r.body.getReader(), parts=[]; let got=0;
   for(;;){const {done,value}=await rd.read(); if(done)break; parts.push(value); got+=value.length; $('pc').textContent=(got/1e6).toFixed(1)+' MB'}
   const j=JSON.parse(await new Blob(parts).text()), [a0,a1,o0,o1]=j.box, la=u16(j.lat), lo=u16(j.lon), N=la.length;
@@ -86,9 +81,9 @@ function draw(){
   g.globalAlpha=1;g.lineWidth=2;g.setLineDash([7,6]);g.beginPath();g.arc(sx(D.free[0]),sy(D.free[1]),D.free[2]/KM*view.z,0,7);g.stroke();g.setLineDash([]);g.textAlign='center';g.lineWidth=4;g.strokeStyle='#04141a';const put=[];
   const pins=sel>=0&&!ranked.includes(sel)?[...ranked,sel]:ranked;
   for(const i of pins)put.push([sx(D.x[i])-20,sy(D.y[i])-36,40,44]);
-  g.font='600 14px Archivo,sans-serif';
+  g.font='600 14px -apple-system,Segoe UI,Roboto,sans-serif';
   for(const t of D.big){const X=sx(t[0]*KX),Y=sy(-t[1]);if(X<30||Y<16||X>wd-30||Y>ht-40)continue;const w=g.measureText(t[2]).width+14,b=[X-w/2,Y-11,w,20];if(put.length>pins.length+Math.min(26,9*k)||put.some(q=>b[0]<q[0]+q[2]&&q[0]<b[0]+w&&b[1]<q[1]+q[3]&&q[1]<b[1]+20))continue;put.push(b);g.strokeText(t[2],X,Y+5);g.fillStyle='#fff';g.fillText(t[2],X,Y+5)}
-  pins.forEach((i,n)=>{const X=sx(D.x[i]),Y=sy(D.y[i]),on=i===sel;g.fillStyle=on?'#ff6b3d':'#fff';g.beginPath();g.moveTo(X,Y);g.lineTo(X-11,Y-16);g.arc(X,Y-21,13,Math.PI*.8,Math.PI*.2);g.closePath();g.fill();g.fillStyle='#071a20';g.font='800 14px Manrope,sans-serif';g.fillText(ranked.includes(i)?ranked.indexOf(i)+1:'•',X,Y-16)});
+  pins.forEach((i,n)=>{const X=sx(D.x[i]),Y=sy(D.y[i]),on=i===sel;g.fillStyle=on?'#ff6b3d':'#fff';g.beginPath();g.moveTo(X,Y);g.lineTo(X-11,Y-16);g.arc(X,Y-21,13,Math.PI*.8,Math.PI*.2);g.closePath();g.fill();g.fillStyle='#071a20';g.font='800 14px -apple-system,Segoe UI,Roboto,sans-serif';g.fillText(ranked.includes(i)?ranked.indexOf(i)+1:'•',X,Y-16)});
 }
 let raf=0;const ask=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
 function tween(ms,f,end){if(still){f(1);draw();end&&end();return}const t0=performance.now();const s=()=>{const t=Math.min(1,(performance.now()-t0)/ms);f(1-(1-t)**3);draw();if(t<1)requestAnimationFrame(s);else end&&end()};s()}
@@ -166,7 +161,6 @@ function read(raw){
   if(!out)return frame();
   locked(out);if(T)fly(T[0]*KX,-T[1],freeZ());else fly(home.x,home.y,home.z)}
 const stateOf=c=>D.ts[D.towns.indexOf(c)]??-1;
-$('dcgo').addEventListener('click',()=>{$('q').value='A data center with cheap land';if(D)$('askf').requestSubmit()});
 $('askf').addEventListener('submit',e=>{e.preventDefault();if(D&&$('q').value.trim()){read($('q').value);if(innerWidth<=820)$('map').scrollIntoView({behavior:still?'auto':'smooth'})}});
 EX.forEach((t,i)=>$('ex'+i).addEventListener('click',()=>{$('q').value=t;$('askf').requestSubmit()}));
 F.forEach((_,i)=>$('w'+i).addEventListener('input',e=>{W[i]=+e.target.value;if(D)refresh()}));
@@ -199,37 +193,5 @@ function start(d){
     if(gl)$('load').classList.add('off');else $('load').hidden=true;
     const ro=new ResizeObserver(()=>{size();draw()});ro.observe($('map'));document.fonts?.ready.then(ask)}).catch(e=>{console.error(e);$('load').querySelector('p').textContent='The map data didn’t load. Reload the page to try again.'})}
 
-/* ---------- security self-check ---------- */
-const QS=[['Identity','Does everyone sign in with multi-factor authentication?',5,'Turn on multi-factor sign-in, starting with email and administrators.'],['Backups','Have you restored a backup successfully in the last 90 days?',5,'Restore one important system from backup and record how long it takes.'],['Exposure','Do you know every service that is reachable from the internet?',4,'List every internet-facing service and close the ones nobody owns.'],['Endpoints','Is every laptop and server patched and monitored?',4,'Find the devices with no monitoring or late patches and cover them.'],['Email','Are SPF, DKIM and DMARC set up for your domain?',3,'Publish SPF, DKIM and DMARC, then review the reports.'],['Incidents','Would staff know who to call in the first hour of an incident?',3,'Write a one-page incident contact sheet and walk through it once.'],['VMware','Do you know your next VMware renewal cost and your options?',2,'Get the renewal terms in writing and compare renew, optimize and migrate.'],['AI use','Do staff have rules for putting work data into AI tools?',2,'List the AI tools in use and set rules for which data may go in.']];
-const OP=['Yes','Partly','No','Not sure'],GV=[0,.5,1,.8];let ans=[1,3,2,1,0,2,3,2];
-$('qs').innerHTML=QS.map((q,i)=>`<fieldset><legend>${q[1]}</legend><div class="opts">${OP.map((o,k)=>`<label><input type="radio" name="q${i}" id="q${i}-${k}" value="${k}"><span>${o}</span></label>`).join('')}</div></fieldset>`).join('');
-let shown=QS.map(()=>0);
-function radar(v){const cx=230,cy=195,R=122,pt=(i,r)=>{const a=i/8*2*Math.PI-Math.PI/2;return [cx+Math.cos(a)*r,cy+Math.sin(a)*r]},poly=f=>v.map((x,i)=>pt(i,f(x)).map(n=>n.toFixed(1)).join()).join(' ');
-  $('radar').innerHTML=[1,.66,.33].map(k=>`<polygon points="${poly(()=>R*k)}" fill="none" stroke="#b9c6c0"/>`).join('')+v.map((_,i)=>{const [x,y]=pt(i,R);return `<path d="M${cx} ${cy}L${x} ${y}" stroke="#b9c6c0"/>`}).join('')+`<polygon points="${poly(x=>14+(R-14)*x)}" fill="#ff6b3d" fill-opacity=".55" stroke="#ff6b3d" stroke-width="3" stroke-linejoin="round"/>`+QS.map((q,i)=>{const [x,y]=pt(i,R+24);return `<text x="${x}" y="${y+5}" text-anchor="${Math.abs(x-cx)<9?'middle':x<cx?'end':'start'}" font-size="17" font-weight="700" font-family="DM Sans,sans-serif" fill="#071a20">${q[0]}</text>`}).join('')}
-let plan=[];
-function check(){
-  const g=ans.map(a=>GV[a]),from=[...shown];tween(still?0:400,t=>{shown=g.map((v,i)=>from[i]+(v-from[i])*t);radar(shown)});
-  plan=QS.map((q,i)=>({q,s:g[i]*q[2],a:ans[i]})).filter(p=>p.s).sort((a,b)=>b.s-a.s).map((p,i)=>({...p,d:i<3?30:i<6?60:90}));
-  const no=ans.filter(a=>a===3).length;
-  $('verdict').textContent=!plan.length?'No gaps by your own account':`Start with ${plan[0].q[0]==='AI use'?'AI use':plan[0].q[0]==='VMware'?'VMware':plan[0].q[0].toLowerCase()}`;
-  $('plan').innerHTML=plan.length?plan.map((p,i)=>`<li><b>${i&&plan[i-1].d===p.d?'':'Day '+p.d}</b><span>${p.a===3?'Find out first. ':''}${p.q[3]}</span></li>`).join(''):'<li><b>Next</b><span>Have someone independent check the evidence behind each yes.</span></li>'}
-const setAns=()=>ans.forEach((a,i)=>$(`q${i}-${a}`).checked=true);
-$('qs').addEventListener('change',e=>{ans[+e.target.name.slice(1)]=+e.target.value;check()});
-$('sendplan').addEventListener('click',()=>pick('Security and Risk Assessment','My self-check\n'+plan.map(p=>`Day ${p.d}: ${p.q[0]} (${OP[p.a].toLowerCase()})`).join('\n')));
-
-/* ---------- GridRelay demo ---------- */
-const relay=[...$('relay').children];let rt=0;
-function run(ok){const me=++rt;$('kept').textContent='Working…';relay.forEach(l=>l.classList.add('dim'));relay.forEach((l,i)=>setTimeout(()=>{if(me!==rt)return;l.classList.remove('dim');if(i===3)$('kept').textContent=ok?'The review finished. It keeps the reviewed version.':'The review stopped early. It restores the saved first version.'},still?0:450*(i+1)))}
-$('ok').addEventListener('click',()=>run(true));$('cut').addEventListener('click',()=>run(false));
-
-/* ---------- contact ---------- */
-$('lead').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target),n=$('note'),b=`Name: ${d.get('name')}\nOrganization: ${d.get('organization')}\nEmail: ${d.get('email')}\nInterest: ${d.get('need')}\n\n${d.get('notes')}`;
-  const u=`mailto:info@vechesllc.com?subject=${encodeURIComponent('Website request: '+d.get('need'))}&body=${encodeURIComponent(b)}`,a=document.createElement('a');a.href=u;a.textContent='Open it again';
-  n.replaceChildren('Your request is ready in your email app. Press send there to finish. ',a);location.href=u});
-
-/* keep a visitor's work when the preview reloads */
-const CF=['f-name','f-org','f-email','f-need','f-notes'],hot=window.claude?.hot;
-hot?.snapshot?.(()=>({line:window.vechesLine?.get(),W,filt,saved,sel,q:$('q').value,ans,c:CF.map(i=>$(i).value)}));
-const boot=d=>{setTimeout(()=>window.vechesLine?.set(d.line));if(d.ans)ans=d.ans;d.c?.forEach((v,i)=>$(CF[i]).value=v);setAns();check();start(d)};
-hot?.ready?hot.ready(boot):boot(hot?.data??{});
+start({});
 }
