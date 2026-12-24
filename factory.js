@@ -73,7 +73,7 @@ function draw(){
   M.forEach((m,i)=>{const x=sw*(i+.5);for(let q=0;q<Math.min(m.q,CAP);q++)box(x-sw*.27-(q%2)*s*1.05,by-Math.floor(q/2)*s,s*.95,i===slow?'#ff8a62':'#f2b36b');if(m.busy)box(x,by,s*1.12)});
   for(const f of fly){const a=sw*(f.from+.5),b=f.to<5?sw*(f.to+.23):w+s;box(a+(b-a)*f.t,by,s)}
   S.forEach((_,i)=>{if(st.r[i])arm(sw*(i+.5),by-k*8,k,M[i])});
-  g.fillStyle='#fff';g.font=`700 ${Math.max(13,k*17)}px "DM Sans",sans-serif`;g.textAlign='center';g.fillText('Slowest',sw*(slow+.5),h*.075)}
+  g.fillStyle='#fff';g.font=`700 ${Math.max(13,k*17)}px Archivo,sans-serif`;g.textAlign='center';g.fillText('Slowest',sw*(slow+.5),h*.075)}
 const settle=()=>{for(let i=0;i<900;i++)step(1/30);draw()};
 for(let i=0;i<900;i++)step(1/30);ui();draw();
 let vis=true,last=0;const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting});io.observe(cv);

@@ -79,7 +79,7 @@ function draw(){
   g.globalAlpha=1;g.textAlign='center';g.lineWidth=4;g.strokeStyle='#04141a';const put=[];
   const pins=sel>=0&&!ranked.includes(sel)?[...ranked,sel]:ranked;
   for(const i of pins)put.push([sx(D.x[i])-20,sy(D.y[i])-36,40,44]);
-  g.font='600 14px "DM Sans",sans-serif';
+  g.font='600 14px Archivo,sans-serif';
   for(const t of D.big){const X=sx(t[0]*KX),Y=sy(-t[1]);if(X<30||Y<16||X>wd-30||Y>ht-40)continue;const w=g.measureText(t[2]).width+14,b=[X-w/2,Y-11,w,20];if(put.length>pins.length+Math.min(26,9*k)||put.some(q=>b[0]<q[0]+q[2]&&q[0]<b[0]+w&&b[1]<q[1]+q[3]&&q[1]<b[1]+20))continue;put.push(b);g.strokeText(t[2],X,Y+5);g.fillStyle='#fff';g.fillText(t[2],X,Y+5)}
   pins.forEach((i,n)=>{const X=sx(D.x[i]),Y=sy(D.y[i]),on=i===sel;g.fillStyle=on?'#ff6b3d':'#fff';g.beginPath();g.moveTo(X,Y);g.lineTo(X-11,Y-16);g.arc(X,Y-21,13,Math.PI*.8,Math.PI*.2);g.closePath();g.fill();g.fillStyle='#071a20';g.font='800 14px Manrope,sans-serif';g.fillText(ranked.includes(i)?ranked.indexOf(i)+1:'•',X,Y-16)});
 }

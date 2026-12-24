@@ -9,15 +9,18 @@
 <meta property="og:description" content="Run an example factory line and see what a robot, better code or fewer breakdowns would change.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath fill='%23071a20' d='M17 0l17 8.5L29.600 34H4.400L0 8.500z'/%3E%3Cpath fill='none' stroke='%2317d9b1' stroke-width='3.500' d='M11 12l6 12 6-12'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#071a20">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Veches">
 <link rel="canonical" href="https://vechesllc.com/">
+<meta property="og:url" content="https://vechesllc.com/">
+<meta property="og:image" content="https://vechesllc.com/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Veches LLC","url":"https://vechesllc.com/","logo":"https://vechesllc.com/assets/icon-512.png","email":"info@vechesllc.com","description":"Robotics and factory automation, data center site support, New England site intelligence and security assessments.","areaServed":"US"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -25,15 +28,24 @@
   <a class="brand" href="#top" aria-label="Veches home"><i>V</i>VECHES</a>
   <nav aria-label="Main"><a href="#services">Automation</a><a href="#datacenters">Data centers</a><a href="#map-tool">Buzi</a><a href="#watch">Membership</a><a href="#security">Security</a><a href="#app">Get the app</a></nav>
   <a class="btn small" href="#contact">Book 20 minutes</a>
+  <details id="menu"><summary>Menu</summary><div><a href="#services">Automation</a><a href="#datacenters">Data centers</a><a href="#map-tool">Buzi</a><a href="#watch">Membership</a><a href="#security">Security</a><a href="#app">Get the app</a></div></details>
 </header>
 <main id="main">
 
-<section class="plant" id="top">
-  <div class="pcopy"><h1>Find the money your factory leaves on the line</h1>
+<section class="bay" id="top">
+  <canvas id="robot" aria-hidden="true"></canvas>
+  <div class="lead"><h1>Find the money your factory leaves on the line</h1>
     <p>Veches helps manufacturers with robotics, control code and autonomous operation, to get more from the equipment they own and spend less on what they add.</p>
-    <div class="acts"><a class="btn" href="#contact" data-need="Robotics and automation">Review my line</a><a class="line" href="#services">What we do</a></div></div>
-  <div class="floor"><p class="try"><b>Try it.</b> Boxes pile up at the slowest station. Fix it, and see where the problem moves.</p>
-    <canvas id="line" role="img" aria-label="Animated example factory line with five stations"></canvas>
+    <a class="btn dark" href="#contact" data-need="Robotics and automation">Review my line</a></div>
+  <div class="crates"><p>Pick a crate. The robot loads it and takes you there.</p>
+    <a href="#services" data-crate="Factory|robots">Factory robots</a><a href="#datacenters" data-crate="Data|centers">Data centers</a><a href="#map-tool" data-crate="Site|search">Site search</a><a href="#security" data-crate="Security">Security</a><a href="#ai" data-crate="AI">AI</a></div>
+</section>
+
+<section class="plant" id="try">
+  <div class="pcopy"><h2>Find the slowest station, and you’ve found the money</h2>
+    <p>Boxes pile up in front of it. Add a robot or fix the code, and watch the problem move somewhere else.</p>
+    <div class="acts"><a class="btn" href="#contact" data-need="Robotics and automation">Review my line</a></div></div>
+  <div class="floor"><canvas id="line" role="img" aria-label="Animated example factory line with five stations"></canvas>
     <div id="stations"></div></div>
   <div class="ctl"><div id="ups"></div>
     <div class="nums2" id="kpi"></div>
@@ -58,6 +70,17 @@
 <section class="mint" id="datacenters">
   <div class="top2"><h2>Planning a data center? Start with the right ground.</h2><div><p>We assist data center builders from the first site list through the build: power and land screening, noise screening for neighbors, automation planning and progress evidence. Licensed engineering and construction stay with your design and build team.</p>
   <div class="acts"><a class="btn dark" href="#map-tool" id="dcgo">Show me data center sites</a><a class="line" href="#contact" data-need="Data center build">Ask about a build</a></div></div></div>
+  <div class="quiet">
+    <svg id="sound" viewBox="0 0 980 340" role="img" aria-label="A data center on the left, sound rings spreading out, and homes that move as you change the distance">
+      <g id="rings"></g><path class="gr" d="M0 300H980"/>
+      <g class="dc"><path d="M40 300v-86h220v86z"/><path class="v" d="M58 232h184M58 250h184M58 268h184"/><path d="M60 214v-22h34v22zM106 214v-22h34v22zM152 214v-22h34v22zM198 214v-22h34v22z"/></g>
+      <g id="homes"><g class="h"><path d="M-6 0v-36l27-24 27 24v36z"/><path class="w" d="M12-28h18v14h-18z"/></g><g class="h" transform="translate(66)"><path d="M-6 0v-44l27-24 27 24v44z"/><path class="w" d="M12-36h18v14h-18z"/></g></g>
+    </svg>
+    <div class="dial"><h3>How far should it be from homes?</h3><output id="db" for="dist"></output>
+      <label for="dist">Distance to the nearest homes</label><input id="dist" type="range" min="100" max="1400" step="10" value="320">
+      <p id="dbsay" role="status"></p>
+      <small>An example with made-up equipment at 110 dBA sound power on open, flat ground. Real limits vary by town, and a real study uses your terrain and equipment.</small></div>
+  </div>
 </section>
 
 <section class="hero" id="map-tool">
@@ -213,6 +236,7 @@
 </section>
 </main>
 <footer><a class="brand" href="#top"><i>V</i>VECHES</a><p><a href="#app">Get the app</a></p><p>Map data: Overture Maps Foundation, OpenStreetMap contributors, FHWA HPMS 2024. Rental data: Inside Airbnb, CC BY 4.0.</p><p>DeltaV is a trademark of Emerson. Veches is independent and is not affiliated with or endorsed by Emerson.</p><p>© 2026 Veches LLC</p></footer>
+<script src="hero.js"></script>
 <script src="script.js"></script>
 <script src="factory.js"></script>
 <script src="watch.js"></script>
