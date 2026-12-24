@@ -34,27 +34,17 @@ JOBS = {
  ('lights-out', 'Lights-out', 'Run while you sleep.', 'A staged path from operator-run to unattended shifts.', ['A plan in stages', 'Failure prediction', 'Manual fallback at every step'], CALL, '', 'Robotics and automation'),
  ('dental', 'Dental', 'Made to fit.', 'Crown copings for practices and labs, and automation for the repeat work.', ['Crown copings', 'Lab robotics', 'Inspection'], CALL, '', 'Dental solutions')]}
 
-def radar():
-    names = ['Identity', 'Backups', 'Exposure', 'Endpoints', 'Email', 'Incidents', 'VMware', 'AI use']; v = [.42, .95, .8, .5, .3, .92, .62, .88]
-    p = lambda i, r: (300 + math.sin(i * math.pi / 4) * r, 270 - math.cos(i * math.pi / 4) * r)
-    ring = lambda f: ' '.join('%.1f,%.1f' % p(i, f(i)) for i in range(8))
-    s = ''.join(f'<polygon points="{ring(lambda i: 200 * k)}" fill="none" stroke="#c7c7cc" stroke-width="1.5"/>' for k in (1, .75, .5, .25))
-    s += ''.join('<path d="M300 270L%.1f %.1f" stroke="#d9d9de" stroke-width="1.5"/>' % p(i, 200) for i in range(8))
-    s += f'<polygon points="{ring(lambda i: 200 * v[i])}" fill="#0a8f78" fill-opacity=".2" stroke="#0a8f78" stroke-width="4" stroke-linejoin="round"/>'
-    s += ''.join('<circle cx="%.1f" cy="%.1f" r="7" fill="#0a8f78" stroke="#fff" stroke-width="3"/>' % p(i, 200 * v[i]) for i in range(8))
-    for i, n in enumerate(names):
-        x, y = p(i, 228); s += f'<text x="{x:.0f}" y="{y + 6:.0f}" text-anchor="{"middle" if abs(x - 300) < 9 else "start" if x > 300 else "end"}" font-size="19" font-weight="500" fill="#1d1d1f">{n}</text>'
-    return f'<svg class="rad" viewBox="0 0 600 540" role="img" aria-label="Example security radar chart across eight areas">{s}</svg>'
-
 STAGE = {
-'regulatory': ('dk', 'Be ready for inspection.', 'Validation, packaging and airflow studies, with the evidence in order.', '<canvas class="full" data-v="smoke" aria-hidden="true"></canvas>', 'Regulatory gap review'),
-'decisions': ('dk shade', 'Know before you build.', 'Land, power, traffic and risk, scored on one map.', '<img class="pic" src="/assets/map.webp" alt="Veches site map of central Massachusetts, with the best places glowing" width="1800" height="1100">', 'Buzi site intelligence'),
-'security': ('', 'Find it before they do.', 'Cybersecurity assessments and training in plain language.', radar(), 'Security and Risk Assessment'),
-'automation': ('', 'Make more. Spend less.', 'Robots, control code and lights-out shifts for the line you already own.', '<canvas data-v="robot" aria-hidden="true"></canvas>', 'Robotics and automation')}
+'regulatory': ('dk', 'Be ready for inspection.', 'Validation, packaging and airflow studies.', '<img class="vis" src="/assets/vials.webp" alt="A row of filled glass vials" width="2400" height="1000">', 'Regulatory gap review'),
+'decisions': ('dk map', 'Know before you build.', 'Land, power, traffic and risk on one map.', '<img class="vis" src="/assets/map.webp" alt="Veches site map of central Massachusetts, with the best places glowing" width="1800" height="1100">', 'Buzi site intelligence'),
+'security': ('lt', 'Find it before they do.', 'Cybersecurity assessments and training.', '<img class="vis lock" src="/assets/lock.webp" alt="A steel padlock" width="1500" height="1300">', 'Security and Risk Assessment'),
+'automation': ('lt', 'Make more. Spend less.', 'Robots and control code for the line you own.', '<canvas class="vis" data-v="robot" role="img" aria-label="A white robot arm moving green boxes to a conveyor"></canvas>', 'Robotics and automation')}
+NAME = {'regulatory': 'Regulatory', 'decisions': 'Decision Intelligence', 'security': 'Cybersecurity', 'automation': 'Automation'}
 
-def stage(k, tag, links, cls=''):
+def tile(k, tag, links, cls=''):
     c, t, p, vis, need = STAGE[k]
-    return f'<div class="stage {c} {cls}">{vis}<div class="say"><{tag}>{t}</{tag}><p>{p}</p><div class="go">{links}</div></div></div>'
+    top = f'<{tag}>{NAME[k]}</{tag}><p class="big">{t}</p>' if tag == 'h2' else f'<{tag}>{t}</{tag}><p>{p}</p>'
+    return f'<section class="tile {c} {cls}"><div class="say rise">{top}<div class="go">{links}</div></div>{vis}</section>'
 
 def tablist(label, items):
     return f'<div class="seg" role="tablist" aria-label="{label}" hidden>' + ''.join(f'<button role="tab" id="t-{i}" aria-controls="{i}">{n}</button>' for i, n in items) + '</div>'
@@ -74,10 +64,13 @@ CONTACT = '''<section class="sec talk" id="contact"><div><h2>Tell us what you ne
 <label>Work email<input id="f-email" type="email" name="email" autocomplete="email" required></label><label>I need help with<select id="f-need" name="need">''' + ''.join(f'<option value="{e(n)}">{SHOW.get(n, n)}</option>' for n in NEEDS) + '''</select></label>
 <label>Anything we should know<textarea id="f-notes" name="notes" rows="4"></textarea></label><button class="btn">Write the email</button><p id="note" role="status">Opens your email app with this filled in. Please leave out passwords.</p></form></section>'''
 
+DIR = ''.join(f'<div><h3>{NAME[k]}</h3>' + ''.join(f'<a href="/{k}/#{x[0]}">{x[1]}</a>' for x in JOBS[k]) + '</div>' for k, _ in TABS) + '<div><h3>Veches</h3><a href="/map/">Site map</a><a href="/map/#coverage">US and Europe</a><a href="/map/#watch">Town updates</a><a href="/app/">Get the app</a><a href="mailto:info@vechesllc.com">Email us</a></div>'
+
 def page(path, title, desc, body, scripts='', tools=False, cur=None, contact=True, foot=''):
     nav = ''.join(f'<a href="/{k}/"{" aria-current=page" if k == cur else ""}>{n}</a>' for k, n in TABS)
     url = 'https://vechesllc.com/' + (path + '/' if path else '')
     ld = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Veches LLC","url":"https://vechesllc.com/","logo":"https://vechesllc.com/assets/icon-512.png","email":"info@vechesllc.com","areaServed":["US","Europe"]}</script>' if not path else ''
+    local = f'<div class="sub-bar"><a class="name" href="/{cur}/">{NAME[cur]}</a><a href="/{cur}/#services">Services</a><a class="btn" href="#contact">Get a quote</a></div>' if cur else ''
     cta = '#contact' if contact else '/#contact'
     h = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -85,35 +78,33 @@ def page(path, title, desc, body, scripts='', tools=False, cur=None, contact=Tru
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="https://vechesllc.com/assets/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/icon-192.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-title" content="Veches">
 {'<link rel="stylesheet" href="/tools.css">' if tools else ''}<link rel="stylesheet" href="/site.css">{ld}</head>
-<body><a class="skip" href="#main">Skip to content</a>
-<header class="bar"><a class="brand" href="/">Veches</a><nav aria-label="Services">{nav}</nav><a class="btn" href="{cta}">Get a quote</a></header>
+<body{"" if cur else " class=home-page"}><a class="skip" href="#main">Skip to content</a>
+<header class="bar"><a class="brand" href="/">Veches</a><nav aria-label="Services">{nav}</nav><a class="ask-link" href="{cta}">Contact</a></header>{local}
 <main id="main">{body}{CONTACT if contact else ''}</main>
-<footer><nav aria-label="More"><a href="/map/">Site map tool</a><a href="/map/#coverage">US and Europe coverage</a><a href="/map/#watch">Town updates</a><a href="/app/">Get the app</a><a href="mailto:info@vechesllc.com">info@vechesllc.com</a></nav>{foot}<p>© 2026 Veches LLC</p></footer>
+<footer><div class="dir">{DIR}</div>{foot}<p>Copyright © 2026 Veches LLC</p></footer>
 {scripts}<script src="/site.js"></script></body></html>
 '''
     d = ROOT / path; d.mkdir(exist_ok=True); (d / 'index.html').write_text(h)
 
 T = (ROOT / 'src/tools.html').read_text(); tool = lambda n: T.split(f'<!--{n}-->')[1].split('<!--/-->')[0]
-more = lambda k: f'<a class="btn" href="/{k}/">See services</a><a class="more" href="#contact" data-need="{e(STAGE[k][4])}">Get a quote</a>'
-quote = lambda k: f'<a class="btn" href="#contact" data-need="{e(STAGE[k][4])}">Get a quote</a><a class="more" href="#services">See services</a>'
+more = lambda k: f'<a class="btn" href="/{k}/">Learn more</a><a class="btn out" href="#contact" data-need="{e(STAGE[k][4])}">Get a quote</a>'
+quote = lambda k: f'<a class="btn" href="#contact" data-need="{e(STAGE[k][4])}">Get a quote</a><a class="btn out" href="#services">See services</a>'
 
-buy = [('/security/#assessment', 'Security assessment', 'Your risks, ranked, with a 90-day plan.', '$3,500'), ('/security/#vmware', 'VMware options', 'Renew, optimize or leave. Compared.', '$2,500'),
-       ('/security/#training', 'Security training', 'A live session for your team.', 'Get a quote'), ('/decisions/#site-report', 'Site report', 'One parcel and a written verdict.', 'Get a quote')]
+start = [('/security/#assessment', 'Cybersecurity', 'Security assessment', 'Your risks, ranked, with a 90-day plan.', '$3,500'), ('/security/#training', 'Cybersecurity', 'Security training', 'A live session for your team.', ''), ('/security/#vmware', 'Cybersecurity', 'VMware options', 'Renew, optimize or leave. Compared.', '$2,500'),
+         ('/decisions/#site-report', 'Decisions', 'Site report', 'One parcel. One written verdict.', ''), ('/regulatory/#gap-review', 'Regulatory', 'Gap review', 'Where you stand against the rules.', ''), ('/regulatory/#smoke', 'Regulatory', 'Smoke study', 'See how air really moves.', '')]
+rail = '<section class="gal"><div class="head rise"><h2>Easy places to start.</h2></div><div class="rail" tabindex="0" role="group" aria-label="Services to start with">' + ''.join(f'<a class="card" href="{u}"><small>{c}</small><h3>{t}</h3><p>{p}</p><b>{m or "Get a quote"}</b></a>' for u, c, t, p, m in start) + '</div><div class="arrows"><button aria-label="Previous">‹</button><button aria-label="Next">›</button></div></section>'
 page('', 'Veches: decide with evidence', 'Regulatory, decision intelligence, cybersecurity and automation services, with the evidence to back them.',
- '<section class="home"><div class="open"><h1>Decide with evidence.</h1><p>Four things we do for companies that have to get it right.</p></div>' + tablist('What we do', [('p-' + k, n) for k, n in TABS]) +
- ''.join(f'<div class="panel" role="tabpanel" id="p-{k}" aria-labelledby="t-p-{k}">{stage(k, "h2", more(k))}</div>' for k, _ in TABS) + '</section>'
- '<section class="sec g"><h2>Easy places to start.</h2><p class="sub">Small, clear jobs with a result you can use.</p><div class="buy">' + ''.join(f'<a href="{u}"><h3>{t}</h3><p>{p}</p><b>{c}</b><span class="more">Learn more</span></a>' for u, t, p, c in buy) + '</div></section>')
-
+ '<h1 class="vh">Veches: regulatory, decision intelligence, cybersecurity and automation services</h1>' + tile('regulatory', 'h2', more('regulatory'), 'first') + tile('automation', 'h2', more('automation')) +
+ '<div class="pair">' + tile('decisions', 'h2', more('decisions')) + tile('security', 'h2', more('security')) + '</div>' + rail)
 page('regulatory', 'Regulatory and validation services | Veches', 'Gap reviews, computer system validation, packaging validation, SAVI, IQ/OQ/PQ and filmed smoke studies.',
- stage('regulatory', 'h1', quote('regulatory'), 'top') + jobs('regulatory', 'Choose what you need to prove.') + '<p class="fine">Advisory support. Not a certification or legal advice.</p></section>', cur='regulatory')
+ tile('regulatory', 'h1', quote('regulatory'), 'lead') + jobs('regulatory', 'Choose what you need to prove.') + '<p class="fine">Advisory support. Not a certification or legal advice.</p></section>', cur='regulatory')
 page('decisions', 'Decision intelligence and site reports | Veches', 'Site reports, area scans, watchlists, data center screening and custom AI for better decisions.',
- stage('decisions', 'h1', '<a class="btn" href="/map/">Try the map free</a><a class="more" href="#services">See services</a>', 'top') + jobs('decisions', 'Choose the decision.') + '<p class="fine">Scores come from open data and models. Not an appraisal or investment advice. Licensed engineering stays with your design team.</p></section>', cur='decisions')
+ tile('decisions', 'h1', '<a class="btn" href="/map/">Try the map</a><a class="btn out" href="#services">See services</a>', 'lead') + jobs('decisions', 'Choose the decision.') + '<p class="fine">Scores come from open data and models. Not an appraisal or investment advice. Licensed engineering stays with your design team.</p></section>', cur='decisions')
 page('security', 'Cybersecurity assessments and training | Veches', 'Fixed-fee security assessments, staff training, VMware options and safe use of AI, in plain language.',
- stage('security', 'h1', quote('security'), 'top') + jobs('security', 'Assess. Train. Keep it fixed.') + '<p class="fine">No active testing without your written authorization. An assessment is not a compliance certification.</p></section>' + tool('check'),
+ tile('security', 'h1', quote('security'), 'lead') + jobs('security', 'Assess. Train. Keep it fixed.') + '<p class="fine">No active testing without your written authorization. An assessment is not a compliance certification.</p></section>' + tool('check'),
  '<script src="/check.js"></script>', True, 'security')
 page('automation', 'Robotics and factory automation | Veches', 'Robot cells, control code, DeltaV tools, lights-out shifts and dental lab automation.',
- stage('automation', 'h1', quote('automation'), 'top') + jobs('automation', 'Choose where to start.') + '</section>' + tool('line'),
- '<script src="/factory.js"></script>', True, 'automation', foot='<p>DeltaV is a trademark of Emerson. Veches is independent and not affiliated with or endorsed by Emerson.</p>')
+ tile('automation', 'h1', quote('automation'), 'lead') + jobs('automation', 'Choose where to start.') + '</section>', cur='automation', foot='<p>DeltaV is a trademark of Emerson. Veches is independent and not affiliated with or endorsed by Emerson.</p>')
 page('map', 'Free site map tool | Veches', 'Say what you want to build and see the best places. Free within 30 km of Worcester, Massachusetts.', tool('map'),
  '<script src="/map.js"></script><script src="/coverage.js"></script><script src="/watch.js"></script>', True, 'decisions', foot='<p>Map data: Overture Maps Foundation, OpenStreetMap contributors, FHWA HPMS 2024. Rental data: Inside Airbnb, CC BY 4.0.</p>')
 page('app', 'Get the Veches app', 'Put Veches on your phone or computer, free.', '''<section class="sec"><h2>Veches on your phone.</h2><p class="sub">Free. No account.</p><div class="phone">

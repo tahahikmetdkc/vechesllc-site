@@ -69,8 +69,8 @@ export function start(cv,items,go){
 
   // layout
   let W=0,H=0;const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||(w===W&&h===H))return;W=w;H=h;R.setSize(w,h,false);cam.aspect=w/h;
-    const wide=w>900,k=wide?1:clamp(1.42/(w/h),1,1.3);cam.position.set(0,5.6*k,14.2*k);cam.lookAt(0,wide?1.55:1.7,0);
-    if(wide)cam.setViewOffset(w,h,-w*.2,h*.045,w,h);else cam.clearViewOffset();cam.updateProjectionMatrix();dirty=true};
+    const wide=w>900,k=wide?.93:clamp(1.42/(w/h),1,1.3);cam.position.set(0,5.6*k,14.2*k);cam.lookAt(0,wide?1.55:1.7,0);
+    cam.clearViewOffset();cam.updateProjectionMatrix();dirty=true};
 
   let dirty=true,job=null,hover=-1,seen=true,aim=null,intro=calm?1:0,last=0;
   const rest={a:-1.35,r:2.3,y:2.35},from0={...pose};
