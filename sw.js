@@ -1,6 +1,6 @@
 // Network first, so visitors get updates; saved copies are used when offline.
-const C='veches-v10';
-const SHELL=['/','/regulatory/','/decisions/','/security/','/automation/','/map/','/demos/','/app/','/site.css','/tools.css','/site.js','/map.js','/check.js','/demos.js','/clash.js','/watch.js','/coverage.js','/robot.js','/assets/map.webp','/assets/vials.webp','/assets/lock.webp','/assets/robot.webp','/manifest.webmanifest','/assets/icon-192.png','/data/changes.json','/data/coverage.json'];
+const C='veches-v11';
+const SHELL=['/','/regulatory/','/decisions/','/security/','/automation/','/map/','/demos/','/training/','/industries/','/app/','/site.css','/tools.css','/site.js','/map.js','/check.js','/demos.js','/clash.js','/industries.js','/watch.js','/coverage.js','/robot.js','/assets/map.webp','/assets/vials.webp','/assets/lock.webp','/assets/robot.webp','/manifest.webmanifest','/assets/icon-192.png','/data/changes.json','/data/coverage.json'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

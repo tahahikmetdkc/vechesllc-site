@@ -25,6 +25,9 @@ if(!still&&'IntersectionObserver' in window){const io=new IntersectionObserver(e
 for(const r of document.querySelectorAll('.rail')){const [a,b]=r.parentElement.querySelectorAll('.arrows button'),step=()=>r.firstElementChild.offsetWidth+20,set=()=>{a.disabled=r.scrollLeft<8;b.disabled=r.scrollLeft>r.scrollWidth-r.clientWidth-8};
   a.addEventListener('click',()=>r.scrollBy({left:-step(),behavior:still?'auto':'smooth'}));b.addEventListener('click',()=>r.scrollBy({left:step(),behavior:still?'auto':'smooth'}));r.addEventListener('scroll',set,{passive:true});addEventListener('resize',set);set()}
 
+/* keep the current tab in view on phones */
+{const n=document.querySelector('.bar nav'),a=n.querySelector('[aria-current]');if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-60}
+
 /* leaders or engineers: one choice, kept on every page */
 {const B=document.querySelectorAll('[data-who]'),set=w=>{document.documentElement.dataset.who=w;B.forEach(b=>b.setAttribute('aria-pressed',b.dataset.who===w));try{localStorage.setItem('who',w)}catch{}};let w='lead';try{w=localStorage.getItem('who')||w}catch{}B.forEach(b=>b.addEventListener('click',()=>set(b.dataset.who)));set(w==='eng'?'eng':'lead')}
 

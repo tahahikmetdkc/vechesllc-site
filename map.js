@@ -190,6 +190,7 @@ function start(d){
   load().then(()=>{D.big=D.towns.filter(t=>t[3]>=9000).sort((a,b)=>b[3]-a[3]);initGL();size();
     if(d.W){W=d.W;filt=d.filt;saved=d.saved;sel=d.sel;W.forEach((v,i)=>$('w'+i).value=v);$('q').value=d.q}
     view={x:D.free[0],y:D.free[1],z:freeZ()};refresh();if(filt.near)frame();
+    const ask0=new URLSearchParams(location.search).get('q');if(ask0){$('q').value=ask0.slice(0,120);$('askf').requestSubmit()}
     if(gl)$('load').classList.add('off');else $('load').hidden=true;
     const ro=new ResizeObserver(()=>{size();draw()});ro.observe($('map'));document.fonts?.ready.then(ask)}).catch(e=>{console.error(e);$('load').querySelector('p').textContent='The map data didn’t load. Reload the page to try again.'})}
 
