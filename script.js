@@ -205,9 +205,14 @@ function run(ok){const me=++rt;$('kept').textContent='Working…';relay.forEach(
 $('ok').addEventListener('click',()=>run(true));$('cut').addEventListener('click',()=>run(false));
 
 /* ---------- contact ---------- */
-$('lead').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target),b=`Name: ${d.get('name')}\nOrganization: ${d.get('organization')}\nEmail: ${d.get('email')}\nInterest: ${d.get('need')}\n\n${d.get('notes')}`;
-  $('note').textContent='Your email app should open now. If it does not, write to hello@vechesllc.com.';
-  location.href=`mailto:hello@vechesllc.com?subject=${encodeURIComponent('Conversation request: '+d.get('need'))}&body=${encodeURIComponent(b)}`});
+$('lead').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,d=new FormData(f),b=f.querySelector('button'),n=$('note');if(b.disabled)return;
+  if(d.get('_honey'))return;
+  b.disabled=true;b.textContent='Sending…';n.textContent='';
+  try{const r=await fetch('https://formsubmit.co/ajax/info@vechesllc.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:d.get('name'),organization:d.get('organization'),email:d.get('email'),interest:d.get('need'),notes:d.get('notes')||'(none)',_subject:'Website request: '+d.get('need')+' ('+d.get('organization')+')',_template:'table'})}),j=await r.json();
+    if(!r.ok||String(j.success)!=='true')throw Error(j.message);
+    f.reset();n.textContent='Sent. Thank you, we’ll reply by email.'}
+  catch{n.textContent='That didn’t send. Please try again, or write to info@vechesllc.com.'}
+  b.disabled=false;b.textContent='Request a conversation'});
 
 /* keep a visitor's work when the preview reloads */
 const CF=['f-name','f-org','f-email','f-need','f-notes'],hot=window.claude?.hot;
