@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Veches: robotics, automation and site intelligence</title>
-<meta name="description" content="Veches LLC helps manufacturers with robotics, control code, autonomous operation and lower capital and running costs, supports data center builds, and runs Buzi, site intelligence for New England.">
+<meta name="description" content="Veches LLC helps manufacturers with robotics, validation, smoke studies, control code, autonomous operation and lower capital and running costs, supports data center builds, and runs Buzi, site intelligence for New England.">
 <meta property="og:title" content="Veches: robotics, automation and site intelligence">
 <meta property="og:description" content="Run an example factory line and see what a robot, better code or fewer breakdowns would change.">
 <meta property="og:type" content="website">
@@ -35,7 +35,7 @@
 <section class="bay" id="top">
   <canvas id="robot" aria-hidden="true"></canvas>
   <div class="lead"><h1>Find the money your factory leaves on the line</h1>
-    <p>Veches helps manufacturers with robotics, control code and autonomous operation, to get more from the equipment they own and spend less on what they add.</p>
+    <p>Veches helps manufacturers with robotics, validation, control code and autonomous operation, to get more from the equipment they own and spend less on what they add.</p>
     <a class="btn dark" href="#contact" data-need="Robotics and automation">Review my line</a></div>
   <div class="crates"><p>Pick a crate. The robot loads it and takes you there.</p>
     <a href="#services" data-crate="Factory|robots">Factory robots</a><a href="#datacenters" data-crate="Data|centers">Data centers</a><a href="#map-tool" data-crate="Site|search">Site search</a><a href="#security" data-crate="Security">Security</a><a href="#ai" data-crate="AI">AI</a></div>
@@ -63,6 +63,16 @@
     <article><h3>Lower capex and opex</h3><p>Delay equipment you don’t need yet, and cut the scrap, downtime and energy you pay for every day.</p></article>
     <article><h3>Smart process tools for DeltaV</h3><p>Help adopting the DeltaV control system, with tools for batch review, alarm load and operator decisions.</p></article>
   </div>
+  <div class="val" id="validation"><h3 class="ph">Prove it works: validation and smoke studies</h3>
+  <div class="mods three">
+    <article><h3>Computer system validation</h3><p>CSV for the software and controls that run your line: requirements, risk assessment, test scripts and traceability.</p></article>
+    <article><h3>Packaging validation</h3><p>Show that filling, sealing, labeling and packing hold up across their operating range, with the evidence recorded.</p></article>
+    <article><h3>SAVI</h3><p>Semi-automated visual inspection: setup, defect sets, operator comparison and qualification support.</p></article>
+    <article><h3>Robotic cell validation</h3><p>Test plans and records for robotic cells, from factory acceptance through performance checks on your floor.</p></article>
+    <article><h3>Equipment qualification</h3><p>Installation, operational and performance qualification (IQ, OQ, PQ) protocols, execution and reports.</p></article>
+    <article><h3>Smoke studies</h3><p>See how air really moves. Planned and filmed airflow studies for filling lines, aircraft turbines, buildings and more.</p></article>
+  </div>
+  <div class="acts"><a class="btn dark" href="#contact" data-need="Validation and qualification">Plan a validation</a><a class="line" href="#contact" data-need="Smoke study">Ask about a smoke study</a></div></div>
   <div class="proof"><h3>How we measure it</h3><ol><li><b>Baseline</b>Agree what the line makes, costs and loses today.</li><li><b>Target</b>Set a goal with you, such as 5% better every year.</li><li><b>Change</b>Test one improvement at a time.</li><li><b>Check</b>Compare with the baseline, using your own records.</li></ol></div>
   <p class="for"><b>Built for</b> life sciences, consumer products, robotics and logistics, food service, cloud infrastructure and university labs.</p>
 </section>
@@ -86,7 +96,7 @@
 <section class="hero" id="map-tool">
   <div class="ask">
     <h2>Where should you build?</h2>
-    <p>Say what you want in plain words. Buzi scores 199,914 places in five New England states while you watch.</p>
+    <p>Say what you want in plain words. The map is free to try within 30 km of Worcester. Full access covers 199,914 places in five New England states.</p>
     <form id="askf"><label class="vh" for="q">What do you want to build, and where?</label>
       <input id="q" type="text" autocomplete="off" placeholder="Apartments near Worcester under $1M an acre"><button class="btn">Find</button></form>
     <div class="chips" id="chips"></div>
@@ -95,8 +105,8 @@
       <label class="ck"><input type="checkbox" id="dry" checked> Skip areas that need a flood check</label></details>
   </div>
   <div class="map" id="map">
-    <canvas id="gl" aria-hidden="true"></canvas><canvas id="ov" tabindex="0" role="img" aria-label="Map of five New England states colored by your score. Use the ranked list to choose a place with the keyboard."></canvas>
-    <div id="load"><img src="assets/new-england-map.webp" alt=""><p>Loading the map <span id="pc"></span></p></div>
+    <canvas id="gl" aria-hidden="true"></canvas><canvas id="ov" tabindex="0" role="img" aria-label="Map of the free area around Worcester, Massachusetts, colored by your score. Dots mark places in the full map. Use the ranked list to choose a place with the keyboard."></canvas>
+    <div id="load"><p>Loading the map <span id="pc"></span></p></div>
     <div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr">All</button></div>
     <p class="key"><i></i><span>Lower</span><span>Higher score</span></p>
   </div>
@@ -106,8 +116,8 @@
 <section class="paper" id="buzi">
   <div class="top2">
     <h2>From a map to a decision on one parcel</h2>
-    <div><p>Buzi is our site intelligence product. The map above is a simplified version you can steer. The full one adds retail, industrial, land value and rental modules, data center noise, and a feasibility report for each place.</p>
-    <a class="btn" id="demo" href="#contact" data-need="Buzi site intelligence">Ask for a full Buzi demo</a></div>
+    <div><p>Buzi is our site intelligence product. The map above is a free preview around Worcester. The full one covers all five states and adds retail, industrial, land value and rental modules, data center noise, and a feasibility report for each place.</p>
+    <a class="btn" id="demo" href="#contact" data-need="Full map access">Get full access</a></div>
   </div>
   <dl class="nums">
     <div><dt>199,914</dt><dd>map cells scored, about 0.7 km² each</dd></div>
@@ -227,7 +237,7 @@
     <div class="two"><label>Name<input id="f-name" name="name" autocomplete="name" required></label>
     <label>Organization<input id="f-org" name="organization" autocomplete="organization" required></label></div>
     <label>Work email<input id="f-email" type="email" name="email" autocomplete="email" required></label>
-    <label>What can we help with?<select id="f-need" name="need"><option>Robotics and automation</option><option>Data center build</option><option>Buzi site intelligence</option><option>Buzi Watch membership</option><option>Security and Risk Assessment</option><option>VMware Options Assessment</option><option>Follow-on security work</option><option>AI project</option><option>AI security</option><option>Not sure yet</option></select></label>
+    <label>What can we help with?<select id="f-need" name="need"><option>Robotics and automation</option><option>Validation and qualification</option><option>Smoke study</option><option>Data center build</option><option>Full map access</option><option>Buzi site intelligence</option><option>Buzi Watch membership</option><option>Security and Risk Assessment</option><option>VMware Options Assessment</option><option>Follow-on security work</option><option>AI project</option><option>AI security</option><option>Not sure yet</option></select></label>
     <label>Notes<textarea id="f-notes" name="notes" rows="5" placeholder="Places you saved or your security plan appear here"></textarea></label>
     <button class="btn">Write the email</button>
     <p id="note" role="status">This opens your email app with the message filled in. Press send there to finish. Please don’t include passwords or sensitive system details.</p>
