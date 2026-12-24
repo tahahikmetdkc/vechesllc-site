@@ -3,6 +3,7 @@
 import html, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from industries import HELP, FIRST, BIZ
+from products import PRODUCTS
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 e = html.escape
 CALL = 'Quoted after a 20-minute call'
@@ -126,17 +127,17 @@ def jobs(k, title):
     o += '<p class="lost"><a class="more bk" href="/#choose">Not this? Pick something else</a></p>'
     return o
 
-NEEDS = ['Not sure yet', 'Regulatory gap review', 'Validation and qualification', 'Smoke study', 'Buzi site intelligence', 'Full map access', 'Buzi Watch membership', 'Data center build', 'AI project', 'Security and Risk Assessment', 'Cybersecurity training', 'VMware Options Assessment', 'AI security', 'Follow-on security work', 'Robotics and automation', 'Dental solutions', 'Plan for my business', 'Drug product filler automation', 'USP, DSP and DP automation', 'Siemens automation'] + [j[7] for j in JOBS['training']]
+NEEDS = ['Not sure yet', 'Regulatory gap review', 'Validation and qualification', 'Smoke study', 'Buzi site intelligence', 'Full map access', 'Buzi Watch membership', 'Data center build', 'AI project', 'Security and Risk Assessment', 'Cybersecurity training', 'VMware Options Assessment', 'AI security', 'Follow-on security work', 'Robotics and automation', 'Dental solutions', 'Plan for my business', 'A product built for us', 'Drug product filler automation', 'USP, DSP and DP automation', 'Siemens automation'] + [j[7] for j in JOBS['training']]
 SHOW = {'Buzi site intelligence': 'Site report, scan or watchlist', 'Buzi Watch membership': 'Monthly town updates', 'Follow-on security work': 'Ongoing security help'}
 CONTACT = '''<section class="sec talk" id="contact"><div><h2>Tell us what you need.</h2><p>A 20-minute call. Then a written scope and a price.</p><a class="more" href="mailto:info@vechesllc.com">info@vechesllc.com</a></div>
 <form id="lead"><div class="two"><label>Name<input id="f-name" name="name" autocomplete="name" required></label><label>Company<input id="f-org" name="organization" autocomplete="organization" required></label></div>
 <label>Work email<input id="f-email" type="email" name="email" autocomplete="email" required></label><label>I need help with<select id="f-need" name="need">''' + ''.join(f'<option value="{e(n)}">{SHOW.get(n, n)}</option>' for n in NEEDS) + '''</select></label>
 <label>Anything we should know<textarea id="f-notes" name="notes" rows="4"></textarea></label><button class="btn">Write the email</button><p id="note" role="status">Opens your email app with this filled in. Please leave out passwords.</p></form></section>'''
 
-DIR = ''.join(f'<div><h3>{NAME[k]}</h3>' + ''.join(f'<a href="/{k}/#{x[0]}">{x[1]}</a>' for x in JOBS[k]) + '</div>' for k, _ in TABS) + '<div><h3>Veches</h3><a href="/#choose">Find what you need</a><a href="/industries/">Your business</a><a href="/demos/">Demos</a><a href="/map/">Site map</a><a href="/map/#coverage">US and Europe</a><a href="/map/#watch">Town updates</a><a href="/app/">Get the app</a><a href="mailto:info@vechesllc.com">Email us</a></div>'
+DIR = ''.join(f'<div><h3>{NAME[k]}</h3>' + ''.join(f'<a href="/{k}/#{x[0]}">{x[1]}</a>' for x in JOBS[k]) + '</div>' for k, _ in TABS) + '<div><h3>Veches</h3><a href="/#choose">Find what you need</a><a href="/industries/">Your business</a><a href="/products/">Products</a><a href="/demos/">Demos</a><a href="/map/">Site map</a><a href="/map/#coverage">US and Europe</a><a href="/map/#watch">Town updates</a><a href="/app/">Get the app</a><a href="mailto:info@vechesllc.com">Email us</a></div>'
 
 def page(path, title, desc, body, scripts='', tools=False, cur=None, contact=True, foot=''):
-    nav = f'<a href="/industries/"{" aria-current=page" if path == "industries" else ""}>Your business</a>' + ''.join(f'<a href="/{k}/"{" aria-current=page" if k == cur else ""}>{n}</a>' for k, n in TABS) + f'<a href="/demos/"{" aria-current=page" if path == "demos" else ""}>Demos</a>'
+    nav = f'<a href="/industries/"{" aria-current=page" if path == "industries" else ""}>Your business</a>' + ''.join(f'<a href="/{k}/"{" aria-current=page" if k == cur else ""}>{n}</a>' for k, n in TABS) + f'<a href="/products/"{" aria-current=page" if path == "products" else ""}>Products</a><a href="/demos/"{" aria-current=page" if path == "demos" else ""}>Demos</a>'
     url = 'https://vechesllc.com/' + (path + '/' if path else '')
     ld = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Veches LLC","url":"https://vechesllc.com/","logo":"https://vechesllc.com/assets/icon-512.png","email":"info@vechesllc.com","areaServed":["US","Europe"]}</script>' if not path else ''
     local = f'<div class="sub-bar"><a class="bk" href="/#choose">All<span>&nbsp;services</span></a><a class="name" href="/{cur}/">{NAME[cur]}</a><a class="btn" href="#contact">Get a quote</a></div>' if cur else ''
@@ -192,9 +193,18 @@ page('industries', 'Your business | Veches', 'Pick your business, from gas stati
 CLASH = '''<section class="sec clash" id="files"><h2>A pipe hits a duct. Fix it.</h2><p class="sub">Our file checker finds clashes in 3D models. Move the pipe until every line is clear.</p><div class="rig"><svg id="p-view" viewBox="0 0 700 440" role="img" aria-label="3D view of a pipe, a duct and a beam. Drag to turn it."></svg><div class="ctl"><label for="p-h">Pipe height <output id="p-ho"></output></label><input id="p-h" type="range" min="2500" max="4300" step="10" value="3100"><label for="p-g">Gap between pipe sections <output id="p-go"></output></label><input id="p-g" type="range" min="0" max="400" step="10" value="50"><ul id="p-c3" aria-live="polite"></ul><div class="go"><button class="btn" id="p-fix3">Show a fix</button><button class="btn out" id="p-re3">Start over</button></div></div></div><p class="fine">Sample data. The checks support an engineer’s review and don’t replace it. <a href="https://github.com/tahahikmetdkc/gridrelay">See the code</a></p></section>'''
 page('demos', 'Working demos | Veches', 'Sixteen working demos for scheduling, delivery, power, fraud, inspection and automation problems. Move a control and the answer changes.',
  demo('', 'Try the work.', 'The first five show the money. Pick one and move the controls.').replace('<h2>', '<h1>', 1).replace('</h2>', '</h1>', 1) + CLASH, '<script src="/clash.js"></script>')
+GOALS = [('all', 'Everything'), ('run', 'Run smoother'), ('ai', 'Use AI'), ('safe', 'Stay safe'), ('sell', 'Sell more'), ('see', 'See the numbers')]
+NP = sum(len(p['w']) for p in PRODUCTS)
+def prod(p):
+    names = [w[0] for w in p['w']]; more_n = len(names) - 3
+    by = ', '.join(names[:3]) + (f' and {more_n} more' if more_n > 0 else '')
+    return (f'<article data-g="{p["g"]}"><h3>{p["n"]}</h3><p>{p["d"]}</p><p class="by">Built on {by}</p><div class="go"><a class="more" href="#contact" data-need="A product built for us" data-note="{e(p["n"])}">I want this</a>' + (f'<a class="more" href="{p["t"]}">Try it</a>' if p['t'] else '') + '</div></article>')
+page('products', 'Products we can build for you | Veches', f'{len(PRODUCTS)} products we can build for your company, on open technology that has won awards.',
+ f'<section class="sec own"><h1>Pick a product. We’ll build it.</h1><p class="sub">{len(PRODUCTS)} ideas, built for your company on {NP} award-winning open projects.</p><div class="goals" id="goals" role="group" aria-label="What you want">' + ''.join(f'<button data-g="{g}" aria-pressed="{"true" if g == "all" else "false"}">{n}</button>' for g, n in GOALS) + '</div><div class="prods" id="prods">' + ''.join(prod(p) for p in PRODUCTS) + '</div></section>'
+ f'<section class="sec g"><h2>The award winners behind them.</h2><p class="sub">Every one is open and free to build on. Their owners don’t endorse Veches.</p><details class="all"><summary>See all {NP} projects</summary><div>' + ''.join(f'<h3>{p["n"]}</h3><ul>' + ''.join(f'<li><a href="{w[3]}">{w[0]}</a><span>{w[2]}</span><small>{w[1]}</small></li>' for w in p['w']) + '</ul>' for p in PRODUCTS) + '</div></details></section>', '<script src="/products.js"></script>')
 page('app', 'Get the Veches app', 'Put Veches on your phone or computer, free.', '''<section class="sec"><h2>Veches on your phone.</h2><p class="sub">Free. No account.</p><div class="phone">
 <div><h3>iPhone and iPad</h3><ol><li>Open vechesllc.com in Safari</li><li>Tap Share</li><li>Tap Add to Home Screen</li></ol></div>
 <div><h3>Android</h3><ol><li>Open vechesllc.com in Chrome</li><li>Open the three-dot menu</li><li>Tap Add to Home screen, then Install</li></ol></div>
 <div><h3>Computer</h3><p>In Chrome or Edge, use the install icon in the address bar.</p><button class="btn" id="install" hidden>Install Veches</button><p id="appmsg" role="status"></p></div></div></section>''', contact=False)
-urls = ''.join(f'<url><loc>https://vechesllc.com/{p}</loc><lastmod>2026-12-24</lastmod></url>' for p in ['', 'regulatory/', 'decisions/', 'security/', 'automation/', 'training/', 'industries/', 'demos/', 'map/', 'app/'])
+urls = ''.join(f'<url><loc>https://vechesllc.com/{p}</loc><lastmod>2026-12-24</lastmod></url>' for p in ['', 'regulatory/', 'decisions/', 'security/', 'automation/', 'training/', 'industries/', 'products/', 'demos/', 'map/', 'app/'])
 (ROOT / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
