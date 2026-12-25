@@ -1,5 +1,6 @@
 """The economy map on the home page: stops, what moves between them, and how Veches helps at each one."""
 # id: name, one line, contact topic, three ways to help (title, small text, link)
+import field as FD
 STOPS = {
 'drill': ('Drilling', 'Keep the rig supplied and running.', 'Oil and gas', [('Rig supply plan', 'Trucks, crews and parts in the right order', '/decisions/#planning'), ('Fewer breakdowns', 'Early warnings for pumps and drives', '/automation/#maintenance'), ('Pressure control', 'Try the demo', '/demos/#pressure')]),
 'logistics': ('Logistics', 'Move oil, parts and goods for less.', 'Logistics', [('Shorter routes', 'Try the demo', '/demos/#routes'), ('Right-size pipes', 'Try the demo', '/demos/#pipe'), ('Stop fake invoices', 'Try the demo', '/demos/#invoice')]),
@@ -94,16 +95,8 @@ def html():
     def pos(k):
         a, n = W.at[k], N.at[k]
         return f'--x:{pc(a[0], W.w)};--y:{pc(a[1], W.h)};--w:{pc(W.size(k), W.w)};--mx:{pc(n[0], N.w)};--k:{n[1] / N.h:.5f};--mw:{pc(N.size(k), N.w)}'
-    stops = ''.join(f'<a class="stop" href="#e-{k}" data-e="{k}" style="{pos(k)}"><img src="/assets/e-{k}.webp" alt="" width="732" height="672"><b>{f"""<span class="lg">{v[0]}</span><span class="sm" aria-hidden="true">{SHORT[k]}</span>""" if k in SHORT else v[0]}</b></a>' for k, v in STOPS.items())
+    stops = ''.join(f'<a class="stop" href="/industries/{FD.F[k][0]}/" data-e="{k}" style="{pos(k)}"><img src="/assets/e-{k}.webp" alt="" width="732" height="672"><b>{f"""<span class="lg">{v[0]}</span><span class="sm" aria-hidden="true">{SHORT[k]}</span>""" if k in SHORT else v[0]}</b></a>' for k, v in STOPS.items())
     words = ''.join(f'<span style="left:{pc(x, W.w)};top:{pc(y, W.h)}" data-l="{i}">{t}</span>' for t, x, y, i in W.words)
-    def panel(k):
-        n, line, need, ways = STOPS[k]
-        link = lambda L: ', '.join(f'<a href="#e-{x}">{STOPS[x][0]}</a>' for x in L)
-        inn, out = [a for a, b, *_ in LINKS if b == k], [b for a, b, *_ in LINKS if a == k]
-        path = ' '.join(x for x in (f'<span>From {link(inn)}</span>' if inn else '', f'<span>To {link(out)}</span>' if out else '') if x)
-        return (f'<article id="e-{k}" class="ep"><h3 tabindex="-1">{n}</h3><p class="el">{line}</p><div class="ew">' + ''.join(f'<a href="{u}"><b>{t}</b><small>{d}</small></a>' for t, d, u in ways) +
-                f'</div><p class="ef">{path}</p><a class="btn" href="#contact" data-need="{need}">Get a quote</a></article>')
-    return (f'<section class="eco" id="economy"><h1>Where are you in the economy?</h1><p class="lead2">Tap your place. We’ll show you how we help.</p>'
-      f'<div class="board">{svg(W, "wd")}{svg(N, "tl")}<div class="words" aria-hidden="true">{words}</div><div class="begin"><button data-go="drill"><i class="o"></i>Follow the oil</button><button data-go="turbine"><i class="p"></i>Follow the power</button><p><i class="g"></i>Goods and buildings</p></div>{stops}</div>'
-      f'<div class="sheet" id="sheet" role="region" aria-label="How Veches helps" hidden><button class="sx" aria-label="Close">×</button><button class="sp" aria-label="Previous stop">‹</button><div class="ps">{"".join(panel(k) for k in STOPS)}</div><button class="sn" aria-label="Next stop">›</button></div>'
-      '<noscript><style>.sheet[hidden]{display:block!important}</style></noscript><p class="unsure">Not on the map? <a href="/industries/">See all businesses</a> or <a href="#contact" data-need="Not sure yet">tell us in your own words</a></p></section>')
+    return (f'<section class="eco" id="economy"><h1>Industries we support.</h1><p class="lead2">Click yours. See the machines, the plan and the price.</p>'
+      f'<div class="board">{svg(W, "wd")}{svg(N, "tl")}<div class="words" aria-hidden="true">{words}</div><div class="begin"><a href="/industries/drilling/"><i class="o"></i>Follow the oil</a><a href="/industries/power-plants/"><i class="p"></i>Follow the power</a><p><i class="g"></i>Goods and buildings</p></div>{stops}</div>'
+      '<p class="unsure">Not on the map? <a href="/industries/">See all businesses</a> or <a href="#contact" data-need="Not sure yet">send us a message</a></p></section>')
