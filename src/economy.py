@@ -18,14 +18,17 @@ STOPS = {
 'shops': ('Shops', 'Stock what sells.', 'Plan for my business', [('What to order', 'Try the demo', '/demos/#order'), ('Spot stolen accounts', 'Try the demo', '/demos/#security'), ('Shop plan', 'Pick what you need', '/industries/#retail')]),
 'materials': ('Steel, cement and glass', 'More output, less waste.', 'Robotics and automation', [('Best run order', 'Try the demo', '/demos/#schedule'), ('Find surface flaws', 'Try the demo', '/demos/#surface'), ('Safer floor', 'Hands-on training', '/training/#floor')]),
 'build': ('Construction', 'Fix it on screen, not on site.', 'Planning and optimization', [('Find clashes', 'Try the demo', '/demos/#files'), ('Crew and job plans', 'A new plan when things change', '/decisions/#planning'), ('Construction plan', 'Pick what you need', '/industries/#construction')]),
+'farm': ('Farm', 'Grow more. Waste less.', 'Farm technology', []),
+'food': ('Food plant', 'Clean, packed and traceable.', 'Food tracking', []),
 'homes': ('Homes', 'Build where people want to live.', 'Buzi site intelligence', [('Is it worth buying?', 'One parcel, one verdict', '/decisions/#site-report'), ('Predict energy use', 'Try the demo', '/demos/#energy'), ('Town updates', 'Hear about changes first', '/map/#watch')])}
-TOP = {'build': 0.144, 'chips': 0.284, 'clinic': 0.299, 'data': 0.226, 'drill': 0.107, 'ev': 0.234, 'gas': 0.338, 'homes': 0.094, 'lines': 0.183, 'logistics': 0.4, 'materials': 0.138, 'pharma': 0.284, 'refinery': 0.079, 'shops': 0.289, 'storage': 0.359, 'turbine': 0.179, 'vials': 0.207}   # where each drawing starts, as a share of its height
+TOP = {'farm': 0.275, 'food': 0.204, 'build': 0.144, 'chips': 0.284, 'clinic': 0.299, 'data': 0.226, 'drill': 0.107, 'ev': 0.234, 'gas': 0.338, 'homes': 0.094, 'lines': 0.183, 'logistics': 0.4, 'materials': 0.138, 'pharma': 0.284, 'refinery': 0.079, 'shops': 0.289, 'storage': 0.359, 'turbine': 0.179, 'vials': 0.207}   # where each drawing starts, as a share of its height
 # from, to, what moves, kind (o oil, p power, g goods)
 SHORT = {'materials': 'Materials', 'chips': 'GPU factory'}   # names that fit a phone
 LINKS = [('drill', 'logistics', 'Crude oil', 'o'), ('drill', 'turbine', 'Natural gas', 'o'), ('logistics', 'refinery', 'Crude oil', 'o'), ('refinery', 'gas', 'Fuel', 'o'), ('refinery', 'materials', 'Fuel', 'o'), ('refinery', 'vials', 'Furnace fuel', 'o'), ('refinery', 'pharma', 'Ingredients', 'o'),
  ('turbine', 'lines', 'Electricity', 'p'), ('lines', 'storage', 'Electricity', 'p'), ('storage', 'ev', 'Power', 'p'), ('storage', 'materials', 'Power', 'p'), ('storage', 'chips', 'Power', 'p'), ('storage', 'data', 'Power', 'p'),
  ('materials', 'build', 'Steel, cement, glass', 'g'), ('vials', 'pharma', 'Vials', 'g'), ('chips', 'data', 'Chips', 'g'), ('data', 'chips', 'AI', 'g'), ('build', 'vials', 'New plants', 'g'), ('build', 'chips', 'New plants', 'g'),
- ('pharma', 'clinic', 'Medicine', 'g'), ('data', 'shops', 'Online orders', 'g'), ('build', 'homes', 'Buildings', 'g'), ('build', 'clinic', 'Buildings', 'g'), ('build', 'shops', 'Buildings', 'g')]
+ ('pharma', 'clinic', 'Medicine', 'g'), ('data', 'shops', 'Online orders', 'g'), ('build', 'homes', 'Buildings', 'g'), ('build', 'clinic', 'Buildings', 'g'), ('build', 'shops', 'Buildings', 'g'),
+ ('refinery', 'farm', 'Fuel and fertilizer', 'o'), ('pharma', 'farm', 'Animal medicine', 'g'), ('clinic', 'farm', 'Vet care', 'g'), ('data', 'food', 'Forecasts', 'g'), ('farm', 'food', 'Crops and milk', 'g'), ('food', 'shops', 'Food', 'g')]
 
 def rounded(pts, r):
     """A line with soft corners through the given points."""
@@ -56,8 +59,8 @@ class Board:
 def wide():
     x = [124, 372, 620, 868, 1116]; y = [64, 354, 644, 934]
     at = {'drill': (x[0], y[0]), 'logistics': (x[1], y[0]), 'lines': (x[3], y[0]), 'turbine': (x[4], y[0]), 'gas': (x[0], y[1]), 'refinery': (x[1], y[1]), 'materials': (x[2], y[1]), 'storage': (x[3], y[1]), 'ev': (x[4], y[1]),
-          'pharma': (x[0], y[2]), 'vials': (x[1], y[2]), 'build': (x[2], y[2]), 'chips': (x[3], y[2]), 'data': (x[4], y[2]), 'clinic': (x[1], y[3]), 'homes': (x[2], y[3]), 'shops': (x[3], y[3])}
-    b = Board(1240, 210, 34, at); b.h = 1176
+          'pharma': (x[0], y[2]), 'vials': (x[1], y[2]), 'build': (x[2], y[2]), 'chips': (x[3], y[2]), 'data': (x[4], y[2]), 'farm': (x[0], y[3]), 'food': (x[4], y[3]), 'clinic': (x[1], y[3]), 'homes': (x[2], y[3]), 'shops': (x[3], y[3])}
+    b = Board(1240, 210, 34, at); b.h = 1216
     a, c = b.top('drill'), b.top('turbine'); b.line('o', [a, (a[0], 26), (c[0], 26), c], 'drill-turbine', 26); b.word('Natural gas', 620, 26)
     b.across('drill', 'logistics', 'o', 'Crude oil'); b.across('turbine', 'lines', 'p', 'Electricity')
     for p, q, k in (('logistics', 'refinery', 'o'), ('lines', 'storage', 'p'), ('refinery', 'vials', 'o'), ('storage', 'chips', 'p'), ('materials', 'build', 'g'), ('build', 'homes', 'g')): b.line(k, [b.foot(p), b.top(q)], f'{p}-{q}')
@@ -68,15 +71,18 @@ def wide():
     for p, q, t in (('pharma', 'clinic', 'Medicine'), ('data', 'shops', 'Online orders')):
         f, g = b.foot(p), b.top(q); m = f[1] + 24; b.line('g', [f, (f[0], m), (g[0], m), g], f'{p}-{q}'); b.word(t, (f[0] + g[0]) / 2, m)
         u = b.foot('build'); b.line('g', [u, (u[0], m), (g[0], m), g], f'build-{q}'); b.word('Buildings', (u[0] + g[0]) / 2, m)
+    b.line('g', [b.foot('pharma'), b.top('farm')], 'pharma-farm'); b.line('g', [b.foot('data'), b.top('food')], 'data-food'); b.across('clinic', 'farm', 'g', 'Vet care'); b.across('food', 'shops', 'g', 'Food')
+    f, g = b.foot('farm'), b.foot('food'); b.line('g', [(f[0], f[1]), (f[0], f[1] + 30), (g[0], f[1] + 30), (g[0], g[1] + 2)], 'farm-food', 26); b.word('Crops and milk', 620, f[1] + 30)
     return b
 
 def tall():
-    L, C, R = 72, 195, 318; l, r = 104, 286; y = [10, 204, 398, 610, 786, 962, 1138]
+    L, C, R = 72, 195, 318; l, r = 104, 286; y = [10, 204, 398, 610, 786, 962, 1138, 1314]
     at = {'drill': (l, y[0], 150), 'turbine': (r, y[0], 150), 'logistics': (l, y[1], 150), 'lines': (r, y[1], 150), 'refinery': (l, y[2], 150), 'storage': (r, y[2], 150), 'gas': (L, y[3]), 'materials': (C, y[3]), 'ev': (R, y[3]),
-          'vials': (L, y[4]), 'build': (C, y[4]), 'chips': (R, y[4]), 'pharma': (L, y[5]), 'data': (R, y[5]), 'clinic': (L, y[6]), 'homes': (C, y[6]), 'shops': (R, y[6])}
-    b = Board(390, 112, 25, at); b.h = 1276
+          'vials': (L, y[4]), 'build': (C, y[4]), 'chips': (R, y[4]), 'pharma': (L, y[5]), 'data': (R, y[5]), 'clinic': (L, y[6]), 'homes': (C, y[6]), 'shops': (R, y[6]), 'farm': (L, y[7]), 'food': (R, y[7])}
+    b = Board(390, 112, 25, at); b.h = 1452
     b.across('drill', 'turbine', 'o', 'Gas')
-    for p, q, k in (('drill', 'logistics', 'o'), ('logistics', 'refinery', 'o'), ('turbine', 'lines', 'p'), ('lines', 'storage', 'p'), ('materials', 'build', 'g'), ('vials', 'pharma', 'g'), ('chips', 'data', 'g'), ('pharma', 'clinic', 'g'), ('data', 'shops', 'g'), ('build', 'homes', 'g')): b.line(k, [b.foot(p), b.top(q)], f'{p}-{q}')
+    for p, q, k in (('drill', 'logistics', 'o'), ('logistics', 'refinery', 'o'), ('turbine', 'lines', 'p'), ('lines', 'storage', 'p'), ('materials', 'build', 'g'), ('vials', 'pharma', 'g'), ('chips', 'data', 'g'), ('pharma', 'clinic', 'g'), ('data', 'shops', 'g'), ('build', 'homes', 'g'), ('clinic', 'farm', 'g')): b.line(k, [b.foot(p), b.top(q)], f'{p}-{q}')
+    b.line('g', [b.top('food'), b.foot('shops')], 'food-shops'); b.across('farm', 'food', 'g')
     for p, k, side, far, gut, down in (('refinery', 'o', 'gas', 'pharma', 133.5, 'vials'), ('storage', 'p', 'ev', 'data', 256.5, 'chips')):
         f = b.foot(p); m = f[1] + 14
         for q in (side, 'materials'): g = b.top(q); b.line(k, [f, (f[0], m), (g[0], m), g], f'{p}-{q}', 12)
@@ -98,5 +104,5 @@ def html():
     stops = ''.join(f'<a class="stop" href="/industries/{FD.F[k][0]}/" data-e="{k}" style="{pos(k)}"><img src="/assets/e-{k}.webp" alt="" width="732" height="672"><b>{f"""<span class="lg">{v[0]}</span><span class="sm" aria-hidden="true">{SHORT[k]}</span>""" if k in SHORT else v[0]}</b></a>' for k, v in STOPS.items())
     words = ''.join(f'<span style="left:{pc(x, W.w)};top:{pc(y, W.h)}" data-l="{i}">{t}</span>' for t, x, y, i in W.words)
     return (f'<section class="eco" id="economy"><h1>Industries we support.</h1><p class="lead2">Click yours. See the machines, the plan and the price.</p>'
-      f'<div class="board">{svg(W, "wd")}{svg(N, "tl")}<div class="words" aria-hidden="true">{words}</div><div class="begin"><a href="/industries/drilling/"><i class="o"></i>Follow the oil</a><a href="/industries/power-plants/"><i class="p"></i>Follow the power</a><p><i class="g"></i>Goods and buildings</p></div>{stops}</div>'
+      f'<div class="board">{svg(W, "wd")}{svg(N, "tl")}<div class="words" aria-hidden="true">{words}</div><div class="begin"><a href="/industries/drilling/"><i class="o"></i>Follow the oil</a><a href="/industries/power-plants/"><i class="p"></i>Follow the power</a><a href="/industries/farms/"><i class="g"></i>Follow the food</a></div>{stops}</div>'
       '<p class="unsure">Not on the map? <a href="/industries/">See all businesses</a> or <a href="#contact" data-need="Not sure yet">send us a message</a></p></section>')
