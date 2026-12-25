@@ -153,5 +153,5 @@ const save=()=>{};
 const own=!only,go=id=>{show(id);const n=$('nav'),b=n.querySelector('[aria-current=true]');if(n.scrollWidth>n.clientWidth)n.scrollLeft=b.offsetLeft-n.offsetLeft-16};
 $('nav').onclick=e=>{const i=e.target.dataset.i;if(!i)return;go(i);if(own)history.replaceState(null,'','#'+i)};
 if(own)addEventListener('hashchange',()=>go(location.hash.slice(1)));
-go(own?location.hash.slice(1):'');new ResizeObserver(()=>draw()).observe($('cv'));
+go(own?location.hash.slice(1):'');document.addEventListener('demo',e=>{if(D.some(d=>d.id===e.detail))go(e.detail)});new ResizeObserver(()=>draw()).observe($('cv'));
 }
