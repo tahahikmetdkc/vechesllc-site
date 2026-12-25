@@ -12,7 +12,7 @@ const seen=new WeakSet(),paint=r=>r.querySelectorAll('canvas[data-v]').forEach(c
 /* tabs */
 for(const l of document.querySelectorAll('[role=tablist]')){const T=[...l.children],show=(i,f)=>{T.forEach((t,k)=>{const o=k===i;t.setAttribute('aria-selected',o);t.tabIndex=o?0:-1;$(t.getAttribute('aria-controls')).hidden=!o});if(f){T[i].focus({preventScroll:true});}
     const b=T[i];if(l.scrollWidth>l.clientWidth)l.scrollTo({left:b.offsetLeft-l.offsetLeft-(l.clientWidth-b.offsetWidth)/2,behavior:still?'auto':'smooth'});const p=$(b.getAttribute('aria-controls'));paint(p);if(p.dataset.pick&&$('f-need'))$('f-need').value=p.dataset.pick};
-  T.forEach((t,i)=>t.addEventListener('click',()=>{show(i);if(l.classList.contains('areas')&&innerWidth<821)$(t.getAttribute('aria-controls')).scrollIntoView({block:'center',behavior:still?'auto':'smooth'})}));
+  T.forEach((t,i)=>t.addEventListener('click',()=>{show(i);const w=$(t.getAttribute('aria-controls'));if(l.classList.contains('areas')&&(innerWidth<821||w.getBoundingClientRect().bottom>innerHeight))w.scrollIntoView({block:innerWidth<821?'center':'end',behavior:still?'auto':'smooth'})}));
   l.addEventListener('keydown',e=>{const i=T.indexOf(document.activeElement),n={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:T.length-1}[e.key];if(n===undefined)return;e.preventDefault();show((n+T.length)%T.length,true)});
   const byHash=()=>{const i=T.findIndex(t=>t.getAttribute('aria-controls')===location.hash.slice(1));if(i>=0){show(i);requestAnimationFrame(()=>l.previousElementSibling.scrollIntoView({block:'start',behavior:'instant'}))}return i>=0};
   l.hidden=false;if(!byHash())show(0);addEventListener('hashchange',byHash)}
